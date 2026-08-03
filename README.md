@@ -7,6 +7,7 @@ Sistema de ventas de dos niveles para el nicho de IA/marketing, inspirado en el 
 - **[`docs/estrategia-sistema-ventas.md`](docs/estrategia-sistema-ventas.md)** — estrategia completa: escalera de valor, ofertas, funnel, copy de anuncio y checklist de lanzamiento.
 - **`site/low-ticket/`** — landing page del producto de bajo costo ("IA CEO OS", $27).
 - **`site/high-ticket/`** — landing page del programa de mentoría de alto valor (aplicación + llamada de ventas).
+- **`site/musica/`** — landing page musical de Obando ("Mi Momento") con enlaces a Spotify y YouTube para compartir con amigos y familia.
 - **`site/assets/style.css`** — hoja de estilos compartida entre ambas landing pages.
 
 ## Ver las landing pages localmente
