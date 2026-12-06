@@ -8,6 +8,7 @@ Sistema de ventas de dos niveles para el nicho de IA/marketing, inspirado en el 
 - **`site/low-ticket/`** — landing page del producto de bajo costo ("IA CEO OS", $27).
 - **`site/high-ticket/`** — landing page del programa de mentoría de alto valor (aplicación + llamada de ventas).
 - **`site/assets/style.css`** — hoja de estilos compartida entre ambas landing pages.
+- **[`docs/equipo-claude.md`](docs/equipo-claude.md)** — equipo de Claude (investigador, escritor, revisor), skills y Agent Teams. Contexto del negocio en [`CLAUDE.md`](CLAUDE.md).
 
 ## Ver las landing pages localmente
 
