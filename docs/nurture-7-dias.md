@@ -199,9 +199,9 @@ Si ayer usaste el prompt, viste algo: funciona. En minutos tienes algo que antes
 
 Pero aquí hay una trampa en la que es muy fácil caer cuando tienes un negocio:
 
-- Usa un prompt aquí.
-- Prueba una herramienta allá.
-- Guarda tres tutoriales "para luego".
+- Usas un prompt aquí.
+- Pruebas una herramienta allá.
+- Guardas tres tutoriales "para luego".
 - Y un mes después, la IA sigue siendo **ese pendiente**.
 
 El problema no son las herramientas. Herramientas sobran.

@@ -37,3 +37,7 @@ Guía de uso: `docs/equipo-claude.md`.
 
 ## Aprendizajes
 <!-- Claude: añade aquí, en una línea cada uno, lo que aprendas que funciona o no con este negocio. -->
+- No usar "masterclass" para la clase gratuita en vivo: choca con el upsell grabado de $97. Nombre en uso: "Clase en vivo: Del pendiente al sistema".
+- WhatsApp: opt-in con casilla en el checkout (no basta "responde SÍ"); todo mensaje que inicia el negocio es plantilla aprobada; máx. 1 de marketing al día. No citar el "98% de apertura" (sin estudio primario).
+- El filtro de 3 preguntas se copia textual de `site/high-ticket/index.html` (pregunta 1 incluye "factura y tienes equipo").
+- Pendiente del dueño: unificar duración del high ticket (el sitio dice "8 a 12" y "12 semanas").
