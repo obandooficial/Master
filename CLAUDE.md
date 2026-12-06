@@ -32,7 +32,12 @@ Definido en `.claude/agents/`:
 - `escritor` — convierte el brief en copy final y edita `site/` o `docs/`.
 - `revisor` — revisa y reporta (no edita).
 
-Flujo completo: skill `equipo-contenido`. Para tareas con muchos datos: skill `ahorro-tokens`.
+Flujo completo: skill `equipo-contenido`. Plan de marketing de un negocio: skill `plan-marketing`. Para tareas con muchos datos: skill `ahorro-tokens`.
+
+## Clientes
+También hago marketing para otros negocios. Cada uno tiene su carpeta en `clientes/<cliente>/` con un `CONTEXTO.md` (negocio, tono, público, reglas) que manda sobre las secciones de negocio de este archivo. Cliente nuevo: copiar `clientes/_plantilla/`.
+- `clientes/mas34/` — Más 34, bar.
+
 Guía de uso: `docs/equipo-claude.md`.
 
 ## Aprendizajes

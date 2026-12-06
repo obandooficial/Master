@@ -31,6 +31,23 @@ Montado a partir del carrusel "Claude ya trabaja en equipo". Todo está en el re
 ```
 (Ya queda sugerido por `settings.json`, así que Claude Code te ofrecerá añadirlo al confiar en la carpeta.) Luego `/plugin` para instalar uno, adáptalo a tu negocio y pruébalo.
 
+## Usarlo cada vez que lo necesites
+
+El equipo vive en este repo (`obandooficial/Master`). Cualquier sesión de Claude Code que abra este repo ya lo tiene cargado:
+
+- **Desde el celular o la web:** entra a claude.ai/code, elige el repo `Master` y pide lo que necesites.
+- **Desde tu computadora:** clona el repo y abre Claude Code dentro de la carpeta (`claude`).
+- **En todos tus proyectos (opcional):** copia `.claude/agents/` a `~/.claude/agents/` y `.claude/skills/` a `~/.claude/skills/` en tu computadora. Ojo: fuera de este repo no tendrán el `CLAUDE.md` ni las carpetas de clientes.
+
+### Frases que funcionan
+- «Hazme el plan de marketing de Más 34.» → skill `plan-marketing`.
+- «Con el equipo, hazme 5 guiones de Reel para Más 34 para llenar los martes.»
+- «Que el revisor revise `clientes/mas34/plan-marketing.md`.»
+- «Cliente nuevo: [nombre], [tipo de negocio]. Dalo de alta.» → crea `clientes/<nombre>/CONTEXTO.md` desde la plantilla.
+
+### Clientes
+Cada negocio tiene su carpeta en `clientes/` con un `CONTEXTO.md`. Cuanto más completo, mejores resultados: es el `CLAUDE.md` de ese cliente.
+
 ## Notas
 - Agent Teams es una función **experimental** de Claude Code: puede cambiar de nombre o comportamiento. Si no aparece, actualiza Claude Code.
 - La cifra de "150,000 → 2,000 tokens" del carrusel viene de un artículo de Anthropic sobre ejecutar código con MCP; el ahorro real depende de la tarea.

@@ -11,7 +11,7 @@ description: Flujo del equipo investiga → escribe → revisa para crear cualqu
 - **Varias tareas sueltas a la vez** (p. ej. 5 variantes de gancho, cada una independiente): lánzalas como sesiones en la nube y revísalas al terminar.
 
 ## Pasos
-1. **Contexto:** lee `CLAUDE.md` y la sección relevante de `docs/estrategia-sistema-ventas.md`.
+1. **Contexto:** lee `CLAUDE.md`. Si es para un cliente, lee también `clientes/<cliente>/CONTEXTO.md` (si no existe, créalo desde `clientes/_plantilla/CONTEXTO.md` y pide los datos que falten). Negocio propio: `docs/estrategia-sistema-ventas.md`.
 2. **Investigar:** el investigador entrega un brief (objetivo, público, hallazgos con fuente, ganchos, objeciones).
 3. **Escribir:** el escritor produce la pieza final en el tono de `CLAUDE.md`, con placeholders `[ASÍ]` para datos reales faltantes.
 4. **Revisar:** el revisor da veredicto ✅/⚠️/❌. Si hay bloqueantes, vuelve al escritor (máx. 2 rondas).
