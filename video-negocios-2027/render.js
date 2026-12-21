@@ -3,7 +3,7 @@
 //   node render.js                 -> build/video.mp4 (1080x1920, 30 fps)
 //   node render.js --stills 1,5,9  -> capturas PNG en esos segundos (para revisar)
 const { chromium } = require('playwright');
-const { spawn } = require('child_process');
+const { spawn, execSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 
@@ -33,6 +33,11 @@ const args = process.argv.slice(2);
     return;
   }
 
+  // efectos de sonido sincronizados con la animación
+  const ev = await page.evaluate(() => window.sfxEvents());
+  fs.writeFileSync(path.join(BUILD, 'sfx_events.json'), JSON.stringify(ev));
+  execSync('python3 ' + JSON.stringify(path.join(HERE, 'sfx.py')), { stdio: 'inherit' });
+
   const total = Math.ceil(tl.duration * FPS);
   const out = path.join(BUILD, 'video.mp4');
   const voice = path.join(BUILD, 'voice.mp3');
@@ -40,8 +45,12 @@ const args = process.argv.slice(2);
   const ff = spawn('ffmpeg', [
     '-v', 'error', '-y',
     '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
-    ...(withVoice ? ['-i', voice] : ['-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo']),
-    '-map', '0:v', '-map', '1:a',
+    '-i', path.join(BUILD, 'sfx.wav'), '-i', path.join(BUILD, 'music.wav'),
+    ...(withVoice ? ['-i', voice] : []),
+    '-filter_complex', withVoice
+      ? '[3:a]aformat=channel_layouts=stereo,volume=1.0,asplit=2[v][sc];[2:a]volume=0.55[m];[m][sc]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=300[md];[1:a]volume=0.7[f];[v][md][f]amix=inputs=3:normalize=0,alimiter=limit=0.95[a]'
+      : '[2:a]volume=0.8[m];[1:a]volume=0.9[f];[m][f]amix=inputs=2:normalize=0,alimiter=limit=0.95[a]',
+    '-map', '0:v', '-map', '[a]',
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p',
     '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out,
   ], { stdio: ['pipe', 'inherit', 'inherit'] });

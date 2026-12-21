@@ -58,6 +58,18 @@
   .card { border-radius: 28px; background: var(--card); border: 2px solid var(--line); box-shadow: 0 24px 70px rgba(0,0,0,.5); }
   .glow { box-shadow: 0 0 0 6px rgba(255,176,32,.9), 0 0 80px rgba(255,176,32,.7); }
   .big { font-weight: 900; letter-spacing: -2px; }
+
+  #grid { position: absolute; left: -540px; right: -540px; bottom: -200px; height: 1100px; opacity: .28;
+    background-image: linear-gradient(rgba(120,140,255,.55) 2px, transparent 2px), linear-gradient(90deg, rgba(120,140,255,.55) 2px, transparent 2px);
+    background-size: 120px 120px; transform: perspective(700px) rotateX(64deg); transform-origin: 50% 100%;
+    -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 85%); }
+  #streaks { position: absolute; inset: 0; opacity: 0; }
+  .streak { position: absolute; height: 6px; border-radius: 3px; background: linear-gradient(90deg, transparent, #9fb6ff, transparent); }
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; mix-blend-mode: screen; }
+  .slam { position: absolute; left: 0; width: 1080px; top: 60px; text-align: center; font-size: 560px; line-height: 1; font-weight: 900;
+    letter-spacing: -20px; background: linear-gradient(180deg, #ffd34d, #ff6a3d); -webkit-background-clip: text; color: transparent;
+    filter: drop-shadow(0 30px 60px rgba(255,120,40,.55)); opacity: 0; }
+  .ring { position: absolute; width: 120px; height: 120px; border-radius: 50%; border: 8px solid #ffd34d; opacity: 0; pointer-events: none; }
 </style>
 </head>
 <body>
@@ -67,6 +79,8 @@
     <div class="blob" id="b2" style="width:640px;height:640px;background:#1d4fd8"></div>
     <div class="blob" id="b3" style="width:520px;height:520px;background:#c2410c;opacity:.28"></div>
     <div id="stars"></div>
+    <div id="grid"></div>
+    <div id="streaks"></div>
   </div>
   <div id="vignette"></div>
 
@@ -96,8 +110,8 @@
 
     <!-- 5: PRODUCTOS DIGITALES -->
     <div class="scene" data-scene="n5">
-      <div class="a rank" data-at="+0" data-fx="left"><div class="num">5</div><div class="lbl">NEGOCIO</div></div>
-      <div class="a phone" data-at="+0.15" data-fx="up" style="left:350px;top:170px">
+      <div class="a rank" data-at="+0.95" data-fx="left"><div class="num">5</div><div class="lbl">NEGOCIO</div></div>
+      <div class="a phone" data-at="+0.8" data-fx="up" style="left:350px;top:170px">
         <div class="screen" style="background:linear-gradient(170deg,#141a3a,#0b0f24)">
           <div style="position:absolute;left:36px;right:36px;top:90px;height:420px;border-radius:22px;background:linear-gradient(150deg,#8b5cf6,#4f8cff);box-shadow:0 20px 50px rgba(0,0,0,.5);padding:34px">
             <div style="font-size:26px;font-weight:700;opacity:.85;letter-spacing:4px">GUÍA</div>
@@ -119,8 +133,8 @@
 
     <!-- 4: ECONOMÍA CIRCULAR -->
     <div class="scene" data-scene="n4">
-      <div class="a rank" data-at="+0" data-fx="left"><div class="num">4</div><div class="lbl">NEGOCIO</div></div>
-      <div class="a" data-at="+0.15" data-fx="pop" style="left:200px;top:170px;width:680px;height:680px">
+      <div class="a rank" data-at="+0.95" data-fx="left"><div class="num">4</div><div class="lbl">NEGOCIO</div></div>
+      <div class="a" data-at="+0.8" data-fx="pop" style="left:200px;top:170px;width:680px;height:680px">
         <svg id="ring" viewBox="0 0 200 200" style="width:100%;height:100%">
           <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22c55e"/><stop offset="1" stop-color="#4f8cff"/></linearGradient>
           <marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#22c55e"/></marker></defs>
@@ -135,11 +149,11 @@
       <div class="a chip" data-at="w:reacondicionar" data-fx="pop" style="left:640px;top:740px;padding:16px 26px;font-size:34px">Reacondicionar</div>
       <div class="a chip" data-at="w:revender" data-fx="pop" style="left:70px;top:740px;padding:16px 26px;font-size:34px">Revender</div>
       <!-- objetos -->
-      <div class="a" data-at="w:móviles" data-fx="pop" style="left:330px;top:410px;width:120px;height:200px">
+      <div class="a" data-at="w:móviles" data-fx="pop" data-orb="0" style="left:330px;top:410px;width:120px;height:200px">
         <svg viewBox="0 0 60 100" style="width:100%;height:100%"><rect x="4" y="2" width="52" height="96" rx="10" fill="#1d2342" stroke="#c9d2ff" stroke-width="4"/><rect x="10" y="12" width="40" height="70" rx="4" fill="#4f8cff"/><circle cx="30" cy="90" r="3" fill="#c9d2ff"/></svg></div>
-      <div class="a" data-at="w:muebles" data-fx="pop" style="left:470px;top:440px;width:160px;height:160px">
+      <div class="a" data-at="w:muebles" data-fx="pop" data-orb="1" style="left:470px;top:440px;width:160px;height:160px">
         <svg viewBox="0 0 80 80" style="width:100%;height:100%"><rect x="10" y="28" width="60" height="26" rx="8" fill="#ffb020"/><rect x="4" y="36" width="12" height="26" rx="5" fill="#e09210"/><rect x="64" y="36" width="12" height="26" rx="5" fill="#e09210"/><rect x="14" y="12" width="52" height="22" rx="8" fill="#ffc451"/><rect x="12" y="62" width="6" height="12" fill="#9a6408"/><rect x="62" y="62" width="6" height="12" fill="#9a6408"/></svg></div>
-      <div class="a" data-at="w:ropa" data-fx="pop" style="left:640px;top:430px;width:160px;height:160px">
+      <div class="a" data-at="w:ropa" data-fx="pop" data-orb="2" style="left:640px;top:430px;width:160px;height:160px">
         <svg viewBox="0 0 80 80" style="width:100%;height:100%"><path d="M28 8 L16 14 L4 30 L16 38 L20 32 L20 74 L60 74 L60 32 L64 38 L76 30 L64 14 L52 8 Q40 20 28 8z" fill="#8b5cf6" stroke="#c4b5fd" stroke-width="3" stroke-linejoin="round"/></svg></div>
       <div class="a chip" data-at="w:sostenible" data-fx="up" style="left:310px;top:900px;background:rgba(20,83,45,.95);border-color:#22c55e">
         <svg viewBox="0 0 24 24" fill="#22c55e"><path d="M17 8C8 10 5.9 16.2 3.8 21.3l1.9.7.9-2.3c.5.2 1 .3 1.4.3C19 20 22 3 22 3c-1 2-8 2.3-13 3.3S2 11.5 2 13.5s1.8 3.8 1.8 3.8C7 8 17 8 17 8z"/></svg>
@@ -148,8 +162,8 @@
 
     <!-- 3: SERVICIOS PARA MAYORES -->
     <div class="scene" data-scene="n3">
-      <div class="a rank" data-at="+0" data-fx="left"><div class="num">3</div><div class="lbl">NEGOCIO</div></div>
-      <div class="a card" data-at="+0.15" data-fx="up" style="left:190px;top:170px;width:700px;height:470px;border-radius:40px;border:12px solid #20253f;background:#0f1430;overflow:hidden">
+      <div class="a rank" data-at="+0.95" data-fx="left"><div class="num">3</div><div class="lbl">NEGOCIO</div></div>
+      <div class="a card" data-at="+0.8" data-fx="up" style="left:190px;top:170px;width:700px;height:470px;border-radius:40px;border:12px solid #20253f;background:#0f1430;overflow:hidden">
         <div style="position:absolute;inset:0;background:linear-gradient(160deg,#1b2350,#0e1330)"></div>
         <!-- persona mayor -->
         <svg viewBox="0 0 200 160" style="position:absolute;left:150px;top:30px;width:380px;height:300px">
@@ -182,8 +196,8 @@
 
     <!-- 2: CONTENIDO CON IA -->
     <div class="scene" data-scene="n2">
-      <div class="a rank" data-at="+0" data-fx="left"><div class="num">2</div><div class="lbl">NEGOCIO</div></div>
-      <div class="a phone" data-at="+0.15" data-fx="up" style="left:350px;top:170px">
+      <div class="a rank" data-at="+0.95" data-fx="left"><div class="num">2</div><div class="lbl">NEGOCIO</div></div>
+      <div id="n2phone" class="a phone" data-at="+0.8" data-fx="up" style="left:350px;top:170px">
         <div class="screen" style="background:linear-gradient(180deg,#2a1b6b 0%,#6d28d9 45%,#f97316 100%)">
           <div id="n2sun" style="position:absolute;left:90px;top:250px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#ffe29a,#ffb020)"></div>
           <div style="position:absolute;left:0;right:0;top:430px;height:400px;background:linear-gradient(180deg,#1b1240,#0c0a24)"></div>
@@ -191,7 +205,7 @@
           <div style="position:absolute;left:26px;bottom:40px;font-size:34px;font-weight:800;display:flex;gap:10px;align-items:center"><svg viewBox="0 0 24 24" width="34" height="34" fill="#fff"><path d="M8 5v14l11-7z"/></svg><span id="views">0</span></div>
         </div>
       </div>
-      <div class="a" id="iaBadge" data-at="+0.5" data-fx="pop" style="left:640px;top:140px;padding:14px 28px;border-radius:22px;background:linear-gradient(135deg,#8b5cf6,#4f8cff);font-size:52px;font-weight:900;box-shadow:0 16px 50px rgba(139,92,246,.6);display:flex;gap:12px;align-items:center">
+      <div class="a" id="iaBadge" data-at="+1.0" data-fx="pop" style="left:640px;top:140px;padding:14px 28px;border-radius:22px;background:linear-gradient(135deg,#8b5cf6,#4f8cff);font-size:52px;font-weight:900;box-shadow:0 16px 50px rgba(139,92,246,.6);display:flex;gap:12px;align-items:center">
         <svg viewBox="0 0 24 24" width="48" height="48" fill="#fff"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>IA</div>
       <div class="a chip" data-at="w:vídeos" data-fx="left" style="left:20px;top:330px">
         <svg viewBox="0 0 24 24" fill="none" stroke="#4f8cff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M22 8l-6 4 6 4z"/></svg>Vídeos</div>
@@ -205,13 +219,13 @@
 
     <!-- 1: AUTOMATIZACIÓN CON IA -->
     <div class="scene" data-scene="n1">
-      <div class="a rank" data-at="+0" data-fx="left"><div class="num" style="background:linear-gradient(140deg,#ffd34d,#ff8a00)">1</div><div class="lbl" style="color:#ffd34d">EL MEJOR</div></div>
-      <div class="a card" data-at="+0.15" data-fx="up" style="left:150px;top:170px;width:780px;height:640px;overflow:hidden;background:#0f1430">
+      <div class="a rank" data-at="+0.95" data-fx="left"><div class="num" style="background:linear-gradient(140deg,#ffd34d,#ff8a00)">1</div><div class="lbl" style="color:#ffd34d">EL MEJOR</div></div>
+      <div class="a card" data-at="+0.8" data-fx="up" style="left:150px;top:170px;width:780px;height:640px;overflow:hidden;background:#0f1430">
         <div style="height:110px;background:#1a2047;display:flex;align-items:center;gap:20px;padding:0 30px;border-bottom:2px solid var(--line)">
           <div style="width:66px;height:66px;border-radius:50%;background:linear-gradient(135deg,#8b5cf6,#4f8cff);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01"/></svg></div>
           <div><div style="font-size:32px;font-weight:800">Asistente IA</div><div style="font-size:24px;color:#22c55e;font-weight:600">● en línea</div></div>
         </div>
-        <div class="a msg me" data-at="+0.5" data-fx="up" style="right:30px;top:140px">¿Tenéis cita mañana?</div>
+        <div class="a msg me" data-at="+1.0" data-fx="up" style="right:30px;top:140px">¿Tenéis cita mañana?</div>
         <div class="a msg bot" data-at="w:chatbots" data-fx="up" style="left:30px;top:250px">¡Sí! A las 10:00.<br>¿Te la reservo?</div>
         <div class="a msg me" data-at="w:citas" data-fx="up" style="right:30px;top:410px">¡Perfecto!</div>
         <div class="a msg bot" data-at="w:respuestas" data-fx="up" style="left:30px;top:515px;display:flex;gap:12px;align-items:center"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Cita confirmada</div>
@@ -240,6 +254,7 @@
     </div>
   </div>
 
+  <div id="flash"></div>
   <div id="captions"><div id="cap"></div></div>
 </div>
 
@@ -321,6 +336,28 @@ function init(timeline) {
     sc.querySelectorAll('[data-at]').forEach(el => { el._t = resolveAt(el.dataset.at, seg); animEls.push(el); });
   });
 
+
+  // anillos para los "pop", fase de flotación, números gigantes y estelas
+  let ph = 0;
+  animEls.forEach(el => {
+    el._ph = (ph += 1.37);
+    if (el.dataset.fx === 'pop' && !el.classList.contains('shop') && el.parentElement.id !== 'n5grid') {
+      const sc = el.closest('.scene'); const r = el.getBoundingClientRect(), R = sc.getBoundingClientRect();
+      const ring = document.createElement('div'); ring.className = 'ring';
+      const size = Math.min(260, Math.max(120, r.width));
+      ring.style.width = ring.style.height = size + 'px';
+      ring.style.left = (r.left - R.left + r.width / 2 - size / 2) + 'px'; ring.style.top = (r.top - R.top + r.height / 2 - size / 2) + 'px';
+      ring.style.borderColor = ['#ffd34d', '#4f8cff', '#8b5cf6', '#22c55e'][Math.floor(el._ph) % 4];
+      sc.insertBefore(ring, sc.firstChild); el._ring = ring;
+    }
+  });
+  ['n5', 'n4', 'n3', 'n2', 'n1'].forEach(id => {
+    const seg = segByScene[id]; if (!seg) return;
+    const d = document.createElement('div'); d.className = 'slam'; d.textContent = '#' + id.slice(1);
+    d._t = seg.start - 0.15; sceneEls[id].appendChild(d); shakeT.push(d._t + 0.2);
+  });
+  const stk = document.getElementById('streaks');
+  for (let j = 0; j < 9; j++) { const l = document.createElement('div'); l.className = 'streak'; l.style.top = (120 + j * 200) + 'px'; l.style.width = (500 + (j * 173) % 600) + 'px'; stk.appendChild(l); }
   buildChunks();
 }
 
@@ -382,7 +419,7 @@ function renderCaption(t) {
   cap.querySelectorAll('.w').forEach(sp => {
     const k = prog(t, sp._w.start - 0.06, 0.14);
     sp.style.opacity = k;
-    sp.style.transform = `translateY(${(1 - eOut(k)) * 14}px)`;
+    sp.style.transform = `translateY(${(1 - eOut(k)) * 26}px) scale(${(1 + 0.45 * (1 - eBack(k))) * (sp._w === nowW && !sp._w.key ? 1.06 : 1)})`;
     sp.classList.toggle('now', sp._w === nowW);
   });
   cap.querySelectorAll('.key').forEach(b => {
@@ -396,54 +433,128 @@ function renderCaption(t) {
   cap.style.opacity = 1 - fin;
 }
 
-// ---------- fx de entrada ----------
+// ---------- fx de entrada (con rebote, desenfoque de movimiento y flotación) ----------
+const eIn = x => x * x * x;
 function applyFx(el, t) {
-  const k = prog(t, el._t, el.dataset.fx === 'pop' ? 0.5 : 0.45);
-  const o = clamp(k * 2.2);
-  let tr = '';
-  switch (el.dataset.fx) {
-    case 'pop': tr = `scale(${k <= 0 ? 0.4 : 0.4 + 0.6 * eBack(k)})`; break;
-    case 'up': tr = `translateY(${(1 - eOut(k)) * 90}px)`; break;
-    case 'left': tr = `translateX(${(1 - eOut(k)) * -140}px)`; break;
-    case 'right': tr = `translateX(${(1 - eOut(k)) * 140}px)`; break;
+  const fx = el.dataset.fx;
+  const d = fx === 'pop' ? 0.42 : 0.4;
+  const k = prog(t, el._t, d);
+  let tr = '', blur = 0;
+  switch (fx) {
+    case 'pop': tr = `scale(${k <= 0 ? 0.15 : 0.15 + 0.85 * eBack(k)}) rotate(${(1 - eOut(k)) * -14}deg)`; break;
+    case 'up': tr = `translateY(${(1 - eBack(k)) * 200}px) scale(${0.85 + 0.15 * eOut(k)})`; blur = (1 - k) * 10; break;
+    case 'left': tr = `translateX(${(1 - eBack(k)) * -320}px) skewX(${(1 - eOut(k)) * 18}deg)`; blur = (1 - k) * 12; break;
+    case 'right': tr = `translateX(${(1 - eBack(k)) * 320}px) skewX(${(1 - eOut(k)) * -18}deg)`; blur = (1 - k) * 12; break;
     default: tr = '';
   }
-  el.style.opacity = o;
+  // flotación continua cuando ya ha entrado
+  if (k >= 1 && !el.dataset.nofloat) {
+    const ph = el._ph;
+    tr += ` translateY(${Math.sin(t * 1.9 + ph) * 9}px) rotate(${Math.sin(t * 1.3 + ph) * 1.4}deg)`;
+  }
+  el.style.opacity = clamp(k * 3);
   el.style.transform = tr;
+  el.style.filter = blur > 0.3 && k > 0 ? `blur(${blur.toFixed(1)}px)` : '';
+  // onda expansiva de los "pop"
+  if (el._ring) {
+    const r = prog(t, el._t + 0.04, 0.55);
+    el._ring.style.opacity = r > 0 && r < 1 ? (1 - r) * 0.9 : 0;
+    el._ring.style.transform = `scale(${0.3 + 2.4 * eOut(r)})`;
+    el._ring.style.borderWidth = (10 * (1 - r) + 1) + 'px';
+  }
 }
 
+let shakeT = [];
 // ---------- fotograma ----------
 function render(t) {
   // fondo
   const b = (id, x, y) => { const e = document.getElementById(id); e.style.left = x + 'px'; e.style.top = y + 'px'; };
-  b('b1', -200 + Math.sin(t * 0.21) * 140, 200 + Math.cos(t * 0.17) * 160);
-  b('b2', 560 + Math.cos(t * 0.19) * 140, 900 + Math.sin(t * 0.23) * 200);
-  b('b3', 300 + Math.sin(t * 0.13) * 260, 1400 + Math.cos(t * 0.15) * 120);
+  b('b1', -200 + Math.sin(t * 0.31) * 200, 200 + Math.cos(t * 0.27) * 220);
+  b('b2', 560 + Math.cos(t * 0.29) * 200, 900 + Math.sin(t * 0.33) * 260);
+  b('b3', 300 + Math.sin(t * 0.23) * 320, 1400 + Math.cos(t * 0.25) * 160);
+  document.getElementById('grid').style.backgroundPosition = `0 ${(t * 160) % 120}px`;
   document.querySelectorAll('.star').forEach(s => {
-    const y = (+s.dataset.y - t * 14 * s.dataset.s + 1920) % 1920;
+    const y = (+s.dataset.y - t * 40 * s.dataset.s + 1920 * 10) % 1920;
     s.style.left = s.dataset.x + 'px'; s.style.top = y + 'px';
-    s.style.opacity = 0.25 + 0.35 * Math.sin(t * 1.5 + +s.dataset.p);
+    s.style.opacity = 0.3 + 0.4 * Math.sin(t * 2 + +s.dataset.p);
   });
 
-  // escenas
+  // escenas: barrido rápido con desenfoque + empuje de cámara
   const segs = TL.segments;
+  let trans = 0;
   segs.forEach((s, i) => {
     const el = sceneEls[s.scene]; if (!el) return;
-    const a = s.start - 0.25;
-    const z = i + 1 < segs.length ? segs[i + 1].start - 0.2 : TL.duration + 10;
-    const kin = prog(t, a, 0.3), kout = prog(t, z, 0.25);
-    const vis = t >= a - 0.01 && t < z + 0.3;
+    const a = s.start - 0.3;
+    const z = i + 1 < segs.length ? segs[i + 1].start - 0.3 : TL.duration + 10;
+    const kin = prog(t, a, 0.32), kout = prog(t, z, 0.3);
+    const vis = t >= a - 0.01 && t < z + 0.31;
     el.style.display = vis ? 'block' : 'none';
-    el.style.opacity = kin * (1 - kout);
-    el.style.transform = `scale(${1 + 0.06 * kout}) translateY(${-40 * kout}px)`;
-    // leve flotación
-    if (vis) el.firstElementChild && null;
+    if (!vis) return;
+    const x = i === 0 ? 0 : (1 - eOut(kin)) * 1000;
+    const xo = -eIn(kout) * 1000;
+    const push = 1 + 0.05 * prog(t, s.start, Math.max(1, (z - s.start)));
+    el.style.opacity = (i === 0 ? clamp(kin * 2) : 1) * (1 - kout * 0.6);
+    el.style.transform = `translateX(${x + xo}px) scale(${push}) rotate(${(1 - kin) * (i ? 4 : 0) - kout * 4}deg)`;
+    const bl = (i ? (1 - kin) : 0) * 26 + kout * 26;
+    el.style.filter = bl > 0.5 ? `blur(${bl.toFixed(1)}px)` : '';
+    trans = Math.max(trans, i ? Math.sin(kin * Math.PI) : 0, Math.sin(kout * Math.PI));
   });
+  document.getElementById('flash').style.opacity = trans * 0.22;
+  const stk = document.getElementById('streaks');
+  stk.style.opacity = trans;
+  stk.querySelectorAll('.streak').forEach((l, j) => { l.style.left = (((t * 4200 + j * 377) % 2400) - 1200) + 'px'; });
+
   animEls.forEach(el => { if (el.closest('.scene').style.display !== 'none') applyFx(el, t); });
 
+  slams(t);
   sceneExtras(t);
   renderCaption(t);
+
+  // temblor de cámara en los impactos
+  let sh = 0;
+  shakeT.forEach(s => { const k = prog(t, s, 0.4); if (k > 0 && k < 1) sh = Math.max(sh, (1 - k) * 22); });
+  document.getElementById('stage').style.transform = sh ? `translate(${Math.sin(t * 90) * sh}px, ${Math.cos(t * 77) * sh}px)` : '';
 }
+
+// números gigantes que "golpean" la pantalla al empezar cada negocio
+function slams(t) {
+  document.querySelectorAll('.slam').forEach(el => {
+    const s = el._t;
+    const k1 = prog(t, s, 0.22), k2 = prog(t, s + 0.72, 0.3);
+    if (t < s || k2 >= 1) { el.style.opacity = 0; return; }
+    const sc = (3.4 - 2.4 * eOut(k1)) * (1 - 0.78 * eIn(k2));
+    el.style.opacity = clamp(k1 * 4) * (1 - k2);
+    el.style.transform = `translate(${-380 * eIn(k2)}px, ${-210 * eIn(k2)}px) scale(${sc}) rotate(${(1 - eOut(k1)) * -10}deg)`;
+  });
+}
+
+// eventos de sonido sincronizados con la animación
+function sfxEvents() {
+  const ev = [];
+  const add = (t, type, gain = 1) => { if (t >= 0) ev.push({ t: +t.toFixed(3), type, gain }); };
+  animEls.forEach(el => {
+    if (el.classList.contains('shop')) return add(el._t, 'pop', 0.35);
+    if (el.parentElement && el.parentElement.id === 'n5grid') return add(el._t, 'pop', 0.4);
+    add(el._t, el.dataset.fx === 'pop' ? 'pop' : 'swoosh', el.dataset.fx === 'pop' ? 0.8 : 0.7);
+  });
+  const segs = TL.segments;
+  segs.forEach((s, i) => { if (i) add(s.start - 0.32, 'whoosh', 1); });
+  document.querySelectorAll('.slam').forEach(el => { add(el._t + 0.17, 'impact', 1); add(el._t + 0.72, 'swoosh', 0.6); });
+  const S = segByScene;
+  if (S.n1) add(S.n1.start - 1.6, 'riser', 0.9);
+  if (S.n1) add(wordTime(S.n1, 'respuestas'), 'ding', 0.8);
+  if (S.n5) { const a = wordTime(S.n5, 'miles'); for (let i = 0; i < 14; i++) add(a + i * 0.08, 'tick', 0.5); add(a + 1.2, 'ding', 0.7); }
+  if (S.n2) { const a = wordTime(S.n2, 'semana'); for (let i = 0; i < 7; i++) add(a + 0.25 + i * 0.09, 'tick', 0.6); add(wordTime(S.n2, 'inteligencia'), 'sparkle', 0.9); }
+  if (S.intro) add(wordTime(S.intro, 'sorprender'), 'sparkle', 0.8);
+  if (S.outro) {
+    const a = wordTime(S.outro, 'escríbelo') + 0.3;
+    for (let i = 0; i < '¡El número 1!'.length; i++) add(a + i * 0.07, 'type', 0.6);
+    add(wordTime(S.outro, 'sígueme') + 0.9, 'click', 1); add(wordTime(S.outro, 'sígueme') + 0.95, 'ding', 0.8);
+  }
+  ev.sort((x, y) => x.t - y.t);
+  return ev;
+}
+window.sfxEvents = sfxEvents;
 
 function sceneExtras(t) {
   const S = segByScene;
@@ -461,7 +572,19 @@ function sceneExtras(t) {
     document.getElementById('n5count').textContent = 'x' + n.toLocaleString('es-ES');
   }
   // n4: anillo girando
-  if (S.n4) document.getElementById('ring').style.transform = `rotate(${(t - S.n4.start) * 40}deg)`;
+  if (S.n4) {
+    document.getElementById('ring').style.transform = `rotate(${(t - S.n4.start) * 70}deg)`;
+    document.querySelectorAll('[data-orb]').forEach(el => {
+      const i = +el.dataset.orb, ang = (t - S.n4.start) * 1.1 + i * 2.094;
+      const w = el.offsetWidth, h = el.offsetHeight;
+      el.style.left = (540 + Math.cos(ang) * 150 - w / 2) + 'px'; el.style.top = (510 + Math.sin(ang) * 150 - h / 2) + 'px';
+    });
+  }
+  if (S.n2) {
+    const ph = document.getElementById('n2phone');
+    ph.style.transform += ` perspective(1400px) rotateY(${Math.sin(t * 1.4) * 12}deg) rotateX(${Math.cos(t * 1.1) * 5}deg)`;
+    document.getElementById('n2sun').style.transform = `translateY(${Math.sin(t * 2) * 14}px) scale(${1 + 0.06 * Math.sin(t * 3)})`;
+  }
   // n3: barras creciendo
   if (S.n3) {
     const a = wordTime(S.n3, 'envejece');

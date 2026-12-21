@@ -32,13 +32,13 @@ LEAD = 0.35  # silencio inicial (s)
 def estimate():
     t = LEAD
     for w in words:
-        dur = 0.17 + 0.055 * len(w["w"])
+        dur = 0.12 + 0.045 * len(w["w"])
         w["start"], w["end"] = round(t, 3), round(t + dur, 3)
         t += dur + 0.04
         if re.search(r"[.?!…]$", w["w"]):
-            t += 0.38
+            t += 0.3
         elif w["w"].endswith((",", ":")):
-            t += 0.18
+            t += 0.12
     return t + 0.8
 
 
