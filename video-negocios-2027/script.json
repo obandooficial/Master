@@ -1,0 +1,17 @@
+{
+  "title": "5 negocios para emprender en 2027",
+  "voice": {
+    "voice_id": "pNInz6obpgDQGcFmaJgB",
+    "model_id": "eleven_multilingual_v2",
+    "voice_settings": { "stability": 0.45, "similarity_boost": 0.8, "style": 0.35, "use_speaker_boost": true }
+  },
+  "segments": [
+    { "scene": "intro", "text": "¿Quieres *emprender* en 2027? Estos son cinco negocios con *futuro*… y el número uno te va a *sorprender*." },
+    { "scene": "n5", "text": "Número cinco: *productos* *digitales.* Guías, plantillas y mini cursos. Lo creas *una* *vez*… y lo vendes *miles* de veces." },
+    { "scene": "n4", "text": "Número cuatro: *economía* *circular.* Reparar, reacondicionar y revender. Móviles, muebles, ropa. Lo *sostenible* también vende." },
+    { "scene": "n3", "text": "Número tres: servicios para *mayores.* La población envejece y faltan servicios: acompañamiento, tecnología fácil y *bienestar.*" },
+    { "scene": "n2", "text": "Número dos: *contenido* *con* *IA.* Las marcas necesitan vídeos y anuncios cada semana… y tú los produces con *inteligencia* *artificial.*" },
+    { "scene": "n1", "text": "Y el número uno: *automatización* *con* *IA* para pequeños negocios. Chatbots, citas y respuestas automáticas. Miles de negocios lo *necesitan*… y no saben cómo." },
+    { "scene": "outro", "text": "¿Con cuál te quedas? Escríbelo en *comentarios*… y sígueme para más." }
+  ]
+}

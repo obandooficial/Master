@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>5 negocios para emprender en 2027</title>
+<style>
+  :root {
+    --blue: #4f8cff; --purple: #8b5cf6; --orange: #ffb020; --green: #22c55e;
+    --red: #ff4d5e; --ink: #0b1026; --card: #151a33; --card2: #1d2342; --line: #2b3260;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #060918; }
+  body { font-family: 'Inter', sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+
+  /* Fondo */
+  #bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 40%, #0e1433 0%, #070a1c 60%, #04060f 100%); }
+  .blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55; }
+  .star { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #9fb6ff; }
+  #vignette { position: absolute; inset: 0; background: radial-gradient(90% 70% at 50% 45%, transparent 55%, rgba(0,0,0,.55) 100%); }
+
+  /* Subtítulos */
+  #captions { position: absolute; left: 70px; right: 70px; top: 250px; height: 260px;
+    display: flex; align-items: center; justify-content: center; text-align: center; }
+  #cap { font-size: 74px; line-height: 1.22; letter-spacing: -1px; font-weight: 400; color: rgba(236,240,255,.86);
+    text-shadow: 0 4px 24px rgba(0,0,0,.45); }
+  #cap .w { display: inline-block; white-space: pre; }
+  #cap .w.now { font-weight: 800; color: #fff; }
+  #cap .key { display: inline-block; position: relative; font-weight: 800; color: #fff;
+    padding: 0 12px; margin: 0 2px; border: 4px solid var(--blue); border-radius: 6px; background: rgba(79,140,255,.16); }
+  #cap .key::before, #cap .key::after { content: ''; position: absolute; width: 12px; height: 12px; background: #fff;
+    border: 3px solid var(--blue); border-radius: 50%; }
+  #cap .key::before { left: -9px; top: -9px; }
+  #cap .key::after { right: -9px; bottom: -9px; }
+  #cap .key .w { font-weight: 800; }
+
+  /* Escenario de ilustraciones */
+  #stage { position: absolute; left: 0; top: 560px; width: 1080px; height: 1120px; }
+  .scene { position: absolute; inset: 0; opacity: 0; }
+  .a { position: absolute; }  /* elemento animado: posición con left/top */
+
+  .rank { left: 70px; top: 0; display: flex; align-items: center; gap: 22px; }
+  .rank .num { width: 132px; height: 132px; border-radius: 36px; display: grid; place-items: center;
+    font-size: 88px; font-weight: 900; background: linear-gradient(140deg, var(--orange), #ff6a3d);
+    box-shadow: 0 16px 50px rgba(255,140,40,.45); }
+  .rank .lbl { font-size: 34px; font-weight: 700; letter-spacing: 6px; color: #aab6e8; }
+
+  .phone { width: 380px; height: 760px; border-radius: 60px; background: #0a0d1c; border: 12px solid #20253f;
+    box-shadow: 0 40px 100px rgba(0,0,0,.65), inset 0 0 0 2px #343b63; overflow: hidden; }
+  .phone::before { content: ''; position: absolute; left: 50%; top: 14px; width: 110px; height: 30px;
+    margin-left: -55px; border-radius: 20px; background: #000; z-index: 5; }
+  .screen { position: absolute; inset: 0; overflow: hidden; }
+
+  .chip { display: flex; align-items: center; gap: 16px; padding: 22px 32px; border-radius: 26px;
+    background: rgba(29,35,66,.92); border: 2px solid var(--line); font-size: 40px; font-weight: 700;
+    box-shadow: 0 18px 50px rgba(0,0,0,.45); white-space: nowrap; }
+  .chip svg { width: 52px; height: 52px; flex: none; }
+  .card { border-radius: 28px; background: var(--card); border: 2px solid var(--line); box-shadow: 0 24px 70px rgba(0,0,0,.5); }
+  .glow { box-shadow: 0 0 0 6px rgba(255,176,32,.9), 0 0 80px rgba(255,176,32,.7); }
+  .big { font-weight: 900; letter-spacing: -2px; }
+</style>
+</head>
+<body>
+<div id="root">
+  <div id="bg">
+    <div class="blob" id="b1" style="width:760px;height:760px;background:#3b2bd6"></div>
+    <div class="blob" id="b2" style="width:640px;height:640px;background:#1d4fd8"></div>
+    <div class="blob" id="b3" style="width:520px;height:520px;background:#c2410c;opacity:.28"></div>
+    <div id="stars"></div>
+  </div>
+  <div id="vignette"></div>
+
+  <div id="stage">
+
+    <!-- INTRO -->
+    <div class="scene" data-scene="intro">
+      <div class="a card" data-at="+0" data-fx="pop" style="left:330px;top:0;width:420px;height:470px;overflow:hidden">
+        <div style="height:120px;background:linear-gradient(90deg,#ff5a5f,#ff8a3d);display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800;letter-spacing:8px">ENERO</div>
+        <div class="big" style="font-size:150px;text-align:center;line-height:330px;background:linear-gradient(180deg,#fff,#b9c6ff);-webkit-background-clip:text;color:transparent">2027</div>
+        <div style="position:absolute;left:70px;top:-18px;width:22px;height:60px;border-radius:11px;background:#c9d2ff"></div>
+        <div style="position:absolute;right:70px;top:-18px;width:22px;height:60px;border-radius:11px;background:#c9d2ff"></div>
+      </div>
+      <div class="a chip" data-at="w:emprender" data-fx="left" style="left:40px;top:520px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffb020" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0"/><path d="M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></svg>
+        Emprender
+      </div>
+      <div id="introCards">
+        <div class="a card ic" data-at="w:cinco" data-fx="up" style="left:60px;top:700px;width:170px;height:220px"></div>
+        <div class="a card ic" data-at="w:cinco+0.1" data-fx="up" style="left:255px;top:700px;width:170px;height:220px"></div>
+        <div class="a card ic" data-at="w:cinco+0.2" data-fx="up" style="left:450px;top:700px;width:170px;height:220px"></div>
+        <div class="a card ic" data-at="w:cinco+0.3" data-fx="up" style="left:645px;top:700px;width:170px;height:220px"></div>
+        <div class="a card ic" id="card1" data-at="w:cinco+0.4" data-fx="up" style="left:840px;top:700px;width:170px;height:220px"></div>
+      </div>
+      <div class="a" id="qmark" data-at="w:sorprender" data-fx="pop" style="left:870px;top:560px;width:110px;height:110px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-size:76px;font-weight:900;color:#1a1300">?</div>
+    </div>
+
+    <!-- 5: PRODUCTOS DIGITALES -->
+    <div class="scene" data-scene="n5">
+      <div class="a rank" data-at="+0" data-fx="left"><div class="num">5</div><div class="lbl">NEGOCIO</div></div>
+      <div class="a phone" data-at="+0.15" data-fx="up" style="left:350px;top:170px">
+        <div class="screen" style="background:linear-gradient(170deg,#141a3a,#0b0f24)">
+          <div style="position:absolute;left:36px;right:36px;top:90px;height:420px;border-radius:22px;background:linear-gradient(150deg,#8b5cf6,#4f8cff);box-shadow:0 20px 50px rgba(0,0,0,.5);padding:34px">
+            <div style="font-size:26px;font-weight:700;opacity:.85;letter-spacing:4px">GUÍA</div>
+            <div style="font-size:52px;font-weight:900;line-height:1.05;margin-top:16px">Tu primer negocio digital</div>
+            <div style="position:absolute;left:34px;bottom:34px;width:120px;height:10px;border-radius:5px;background:rgba(255,255,255,.6)"></div>
+          </div>
+          <div style="position:absolute;left:36px;right:36px;top:560px;height:84px;border-radius:20px;background:var(--orange);color:#1b1200;font-size:34px;font-weight:800;display:grid;place-items:center">Descargar</div>
+        </div>
+      </div>
+      <div class="a chip" data-at="w:guías" data-fx="left" style="left:30px;top:250px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></svg>Guías</div>
+      <div class="a chip" data-at="w:plantillas" data-fx="right" style="left:700px;top:420px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#4f8cff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>Plantillas</div>
+      <div class="a chip" data-at="w:mini" data-fx="left" style="left:20px;top:600px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffb020" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M10 8.5l4.5 2.5-4.5 2.5z" fill="#ffb020"/><path d="M8 22h8"/></svg>Mini cursos</div>
+      <div class="a" id="n5count" data-at="w:una" data-fx="pop" style="left:700px;top:150px;padding:14px 30px;border-radius:24px;background:var(--green);font-size:62px;font-weight:900;color:#04210f;box-shadow:0 16px 50px rgba(34,197,94,.5)">x1</div>
+      <div id="n5grid"></div>
+    </div>
+
+    <!-- 4: ECONOMÍA CIRCULAR -->
+    <div class="scene" data-scene="n4">
+      <div class="a rank" data-at="+0" data-fx="left"><div class="num">4</div><div class="lbl">NEGOCIO</div></div>
+      <div class="a" data-at="+0.15" data-fx="pop" style="left:200px;top:170px;width:680px;height:680px">
+        <svg id="ring" viewBox="0 0 200 200" style="width:100%;height:100%">
+          <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22c55e"/><stop offset="1" stop-color="#4f8cff"/></linearGradient>
+          <marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#22c55e"/></marker></defs>
+          <g fill="none" stroke="url(#rg)" stroke-width="9" stroke-linecap="round" marker-end="url(#ah)">
+            <path d="M100 18 A82 82 0 0 1 171 141"/>
+            <path d="M163 153 A82 82 0 0 1 37 153"/>
+            <path d="M29 141 A82 82 0 0 1 88 19"/>
+          </g>
+        </svg>
+      </div>
+      <div class="a chip" data-at="w:reparar" data-fx="pop" style="left:390px;top:120px;padding:16px 26px;font-size:34px">Reparar</div>
+      <div class="a chip" data-at="w:reacondicionar" data-fx="pop" style="left:640px;top:740px;padding:16px 26px;font-size:34px">Reacondicionar</div>
+      <div class="a chip" data-at="w:revender" data-fx="pop" style="left:70px;top:740px;padding:16px 26px;font-size:34px">Revender</div>
+      <!-- objetos -->
+      <div class="a" data-at="w:móviles" data-fx="pop" style="left:330px;top:410px;width:120px;height:200px">
+        <svg viewBox="0 0 60 100" style="width:100%;height:100%"><rect x="4" y="2" width="52" height="96" rx="10" fill="#1d2342" stroke="#c9d2ff" stroke-width="4"/><rect x="10" y="12" width="40" height="70" rx="4" fill="#4f8cff"/><circle cx="30" cy="90" r="3" fill="#c9d2ff"/></svg></div>
+      <div class="a" data-at="w:muebles" data-fx="pop" style="left:470px;top:440px;width:160px;height:160px">
+        <svg viewBox="0 0 80 80" style="width:100%;height:100%"><rect x="10" y="28" width="60" height="26" rx="8" fill="#ffb020"/><rect x="4" y="36" width="12" height="26" rx="5" fill="#e09210"/><rect x="64" y="36" width="12" height="26" rx="5" fill="#e09210"/><rect x="14" y="12" width="52" height="22" rx="8" fill="#ffc451"/><rect x="12" y="62" width="6" height="12" fill="#9a6408"/><rect x="62" y="62" width="6" height="12" fill="#9a6408"/></svg></div>
+      <div class="a" data-at="w:ropa" data-fx="pop" style="left:640px;top:430px;width:160px;height:160px">
+        <svg viewBox="0 0 80 80" style="width:100%;height:100%"><path d="M28 8 L16 14 L4 30 L16 38 L20 32 L20 74 L60 74 L60 32 L64 38 L76 30 L64 14 L52 8 Q40 20 28 8z" fill="#8b5cf6" stroke="#c4b5fd" stroke-width="3" stroke-linejoin="round"/></svg></div>
+      <div class="a chip" data-at="w:sostenible" data-fx="up" style="left:310px;top:900px;background:rgba(20,83,45,.95);border-color:#22c55e">
+        <svg viewBox="0 0 24 24" fill="#22c55e"><path d="M17 8C8 10 5.9 16.2 3.8 21.3l1.9.7.9-2.3c.5.2 1 .3 1.4.3C19 20 22 3 22 3c-1 2-8 2.3-13 3.3S2 11.5 2 13.5s1.8 3.8 1.8 3.8C7 8 17 8 17 8z"/></svg>
+        Sostenible = vende</div>
+    </div>
+
+    <!-- 3: SERVICIOS PARA MAYORES -->
+    <div class="scene" data-scene="n3">
+      <div class="a rank" data-at="+0" data-fx="left"><div class="num">3</div><div class="lbl">NEGOCIO</div></div>
+      <div class="a card" data-at="+0.15" data-fx="up" style="left:190px;top:170px;width:700px;height:470px;border-radius:40px;border:12px solid #20253f;background:#0f1430;overflow:hidden">
+        <div style="position:absolute;inset:0;background:linear-gradient(160deg,#1b2350,#0e1330)"></div>
+        <!-- persona mayor -->
+        <svg viewBox="0 0 200 160" style="position:absolute;left:150px;top:30px;width:380px;height:300px">
+          <circle cx="100" cy="62" r="38" fill="#f2c7a5"/>
+          <path d="M60 58 Q62 18 100 20 Q138 18 140 58 Q132 40 100 38 Q68 40 60 58z" fill="#e9edf5"/>
+          <circle cx="86" cy="64" r="9" fill="none" stroke="#2b3260" stroke-width="3"/><circle cx="114" cy="64" r="9" fill="none" stroke="#2b3260" stroke-width="3"/><path d="M95 64h10" stroke="#2b3260" stroke-width="3"/>
+          <path d="M88 80 Q100 90 112 80" fill="none" stroke="#a5523a" stroke-width="3" stroke-linecap="round"/>
+          <path d="M40 160 Q44 108 100 104 Q156 108 160 160z" fill="#4f8cff"/>
+        </svg>
+        <div style="position:absolute;left:0;right:0;bottom:28px;display:flex;justify-content:center;gap:40px">
+          <div style="width:86px;height:86px;border-radius:50%;background:var(--green);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="46" height="46" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z"/></svg></div>
+          <div style="width:86px;height:86px;border-radius:50%;background:var(--red);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="46" height="46" fill="#fff"><path d="M12 21.4l-1.4-1.3C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.6z"/></svg></div>
+        </div>
+      </div>
+      <div class="a" data-at="w:envejece" data-fx="fade" style="left:760px;top:40px;width:250px;height:110px">
+        <div style="display:flex;align-items:flex-end;gap:14px;height:110px" id="bars">
+          <div class="bar" style="width:40px;background:#3a4380;border-radius:8px 8px 0 0"></div>
+          <div class="bar" style="width:40px;background:#4a56a6;border-radius:8px 8px 0 0"></div>
+          <div class="bar" style="width:40px;background:#5f6fd0;border-radius:8px 8px 0 0"></div>
+          <div class="bar" style="width:40px;background:var(--orange);border-radius:8px 8px 0 0"></div>
+        </div>
+      </div>
+      <div class="a chip" data-at="w:acompañamiento" data-fx="left" style="left:120px;top:690px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffb020" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Acompañamiento</div>
+      <div class="a chip" data-at="w:tecnología" data-fx="right" style="left:430px;top:820px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#4f8cff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M12 18h.01"/></svg>Tecnología fácil</div>
+      <div class="a chip" data-at="w:bienestar" data-fx="up" style="left:220px;top:950px">
+        <svg viewBox="0 0 24 24" fill="#ff4d5e"><path d="M12 21.4l-1.4-1.3C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.6z"/></svg>Bienestar</div>
+    </div>
+
+    <!-- 2: CONTENIDO CON IA -->
+    <div class="scene" data-scene="n2">
+      <div class="a rank" data-at="+0" data-fx="left"><div class="num">2</div><div class="lbl">NEGOCIO</div></div>
+      <div class="a phone" data-at="+0.15" data-fx="up" style="left:350px;top:170px">
+        <div class="screen" style="background:linear-gradient(180deg,#2a1b6b 0%,#6d28d9 45%,#f97316 100%)">
+          <div id="n2sun" style="position:absolute;left:90px;top:250px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#ffe29a,#ffb020)"></div>
+          <div style="position:absolute;left:0;right:0;top:430px;height:400px;background:linear-gradient(180deg,#1b1240,#0c0a24)"></div>
+          <div style="position:absolute;left:115px;top:440px;width:126px;height:126px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="64" height="64" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
+          <div style="position:absolute;left:26px;bottom:40px;font-size:34px;font-weight:800;display:flex;gap:10px;align-items:center"><svg viewBox="0 0 24 24" width="34" height="34" fill="#fff"><path d="M8 5v14l11-7z"/></svg><span id="views">0</span></div>
+        </div>
+      </div>
+      <div class="a" id="iaBadge" data-at="+0.5" data-fx="pop" style="left:640px;top:140px;padding:14px 28px;border-radius:22px;background:linear-gradient(135deg,#8b5cf6,#4f8cff);font-size:52px;font-weight:900;box-shadow:0 16px 50px rgba(139,92,246,.6);display:flex;gap:12px;align-items:center">
+        <svg viewBox="0 0 24 24" width="48" height="48" fill="#fff"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>IA</div>
+      <div class="a chip" data-at="w:vídeos" data-fx="left" style="left:20px;top:330px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#4f8cff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M22 8l-6 4 6 4z"/></svg>Vídeos</div>
+      <div class="a chip" data-at="w:anuncios" data-fx="right" style="left:690px;top:520px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffb020" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 5V5L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13"/></svg>Anuncios</div>
+      <div class="a card" data-at="w:semana" data-fx="up" style="left:110px;top:970px;width:860px;height:120px;display:flex;align-items:center;justify-content:space-around;padding:0 20px" id="week">
+        <div class="day">L</div><div class="day">M</div><div class="day">X</div><div class="day">J</div><div class="day">V</div><div class="day">S</div><div class="day">D</div>
+      </div>
+      <div id="sparks"></div>
+    </div>
+
+    <!-- 1: AUTOMATIZACIÓN CON IA -->
+    <div class="scene" data-scene="n1">
+      <div class="a rank" data-at="+0" data-fx="left"><div class="num" style="background:linear-gradient(140deg,#ffd34d,#ff8a00)">1</div><div class="lbl" style="color:#ffd34d">EL MEJOR</div></div>
+      <div class="a card" data-at="+0.15" data-fx="up" style="left:150px;top:170px;width:780px;height:640px;overflow:hidden;background:#0f1430">
+        <div style="height:110px;background:#1a2047;display:flex;align-items:center;gap:20px;padding:0 30px;border-bottom:2px solid var(--line)">
+          <div style="width:66px;height:66px;border-radius:50%;background:linear-gradient(135deg,#8b5cf6,#4f8cff);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01"/></svg></div>
+          <div><div style="font-size:32px;font-weight:800">Asistente IA</div><div style="font-size:24px;color:#22c55e;font-weight:600">● en línea</div></div>
+        </div>
+        <div class="a msg me" data-at="+0.5" data-fx="up" style="right:30px;top:140px">¿Tenéis cita mañana?</div>
+        <div class="a msg bot" data-at="w:chatbots" data-fx="up" style="left:30px;top:250px">¡Sí! A las 10:00.<br>¿Te la reservo?</div>
+        <div class="a msg me" data-at="w:citas" data-fx="up" style="right:30px;top:410px">¡Perfecto!</div>
+        <div class="a msg bot" data-at="w:respuestas" data-fx="up" style="left:30px;top:515px;display:flex;gap:12px;align-items:center"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Cita confirmada</div>
+      </div>
+      <div class="a" data-at="w:automatización" data-fx="pop" style="left:790px;top:120px;padding:14px 26px;border-radius:22px;background:var(--green);color:#04210f;font-size:46px;font-weight:900;box-shadow:0 16px 50px rgba(34,197,94,.5)">24/7</div>
+      <div id="shops" style="position:absolute;left:0;top:850px;width:1080px;height:260px"></div>
+    </div>
+
+    <!-- OUTRO -->
+    <div class="scene" data-scene="outro">
+      <div style="position:absolute;left:100px;top:40px;width:880px;display:flex;justify-content:space-between" id="pick">
+        <div class="a pk" data-at="+0" data-fx="pop">5</div><div class="a pk" data-at="+0.08" data-fx="pop">4</div><div class="a pk" data-at="+0.16" data-fx="pop">3</div><div class="a pk" data-at="+0.24" data-fx="pop">2</div><div class="a pk" id="pk1" data-at="+0.32" data-fx="pop">1</div>
+      </div>
+      <div class="a card" data-at="w:escríbelo" data-fx="up" style="left:90px;top:290px;width:900px;height:200px;padding:34px;display:flex;gap:26px;align-items:center">
+        <div style="width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,#ffb020,#ff5a5f);flex:none"></div>
+        <div style="flex:1"><div style="font-size:28px;color:#aab6e8;font-weight:600;margin-bottom:8px">Añade un comentario…</div>
+          <div style="font-size:48px;font-weight:800"><span id="typed"></span><span id="caret" style="color:var(--blue)">|</span></div></div>
+      </div>
+      <div class="a card" data-at="w:sígueme" data-fx="up" style="left:90px;top:560px;width:900px;height:220px;padding:34px;display:flex;gap:30px;align-items:center">
+        <div style="width:130px;height:130px;border-radius:50%;background:linear-gradient(135deg,#4f8cff,#8b5cf6);flex:none;display:grid;place-items:center;font-size:60px;font-weight:900">O</div>
+        <div style="flex:1"><div style="font-size:44px;font-weight:800">@obandooficial</div><div style="font-size:30px;color:#aab6e8">Negocios + IA</div></div>
+        <div id="follow" style="padding:22px 36px;border-radius:20px;background:var(--blue);font-size:38px;font-weight:800">Seguir</div>
+      </div>
+      <div class="a" id="finger" data-at="w:sígueme+0.35" data-fx="up" style="left:760px;top:700px;width:150px;height:220px">
+        <svg viewBox="0 0 60 90" style="width:100%;height:100%"><path d="M22 8a6 6 0 0 1 12 0v30l14 3a8 8 0 0 1 6 9l-4 26a10 10 0 0 1-10 9H26a10 10 0 0 1-8-4L6 64a6 6 0 0 1 9-8l7 7z" fill="#f2c7a5" stroke="#c99779" stroke-width="2"/></svg></div>
+    </div>
+  </div>
+
+  <div id="captions"><div id="cap"></div></div>
+</div>
+
+<style>
+  .msg { max-width: 520px; padding: 22px 28px; border-radius: 28px; font-size: 34px; font-weight: 600; line-height: 1.25; }
+  .msg.me { background: var(--blue); border-bottom-right-radius: 8px; }
+  .msg.bot { background: #232a55; border-bottom-left-radius: 8px; }
+  .day { width: 84px; height: 84px; border-radius: 20px; background: #232a55; display: grid; place-items: center; font-size: 34px; font-weight: 800; color: #aab6e8; }
+  .day.on { background: var(--green); color: #04210f; }
+  .pk { position: relative; width: 150px; height: 190px; border-radius: 28px; background: var(--card2); border: 2px solid var(--line);
+    display: grid; place-items: center; font-size: 96px; font-weight: 900; }
+  .ic::after { content: attr(data-n); position: absolute; inset: 0; display: grid; place-items: center; font-size: 110px; font-weight: 900; color: #c9d2ff; }
+  .shop { position: absolute; width: 110px; height: 110px; border-radius: 26px; background: #1a2047; border: 2px solid var(--line); display: grid; place-items: center; }
+  .shop.on { background: #12351f; border-color: var(--green); box-shadow: 0 0 40px rgba(34,197,94,.45); }
+  .spark { position: absolute; width: 28px; height: 28px; }
+</style>
+
+<script>
+// ---------- utilidades ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, d) => clamp((t - a) / d);
+const eOut = x => 1 - Math.pow(1 - x, 3);
+const eBack = x => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const norm = s => s.toLowerCase().replace(/[¿?¡!.,:;…"]/g, '');
+
+let TL = null, sceneEls = {}, segByScene = {}, animEls = [], chunks = [], capIdx = -1;
+
+// ---------- montaje ----------
+function init(timeline) {
+  TL = timeline;
+  TL.segments.forEach((s, i) => { s.i = i; segByScene[s.scene] = s; });
+  document.querySelectorAll('.scene').forEach(el => sceneEls[el.dataset.scene] = el);
+
+  // tarjetas del intro
+  document.querySelectorAll('.ic').forEach((c, i) => c.dataset.n = 5 - i);
+
+  // cuadrícula de copias (n5)
+  const g = document.getElementById('n5grid');
+  for (let i = 0; i < 12; i++) {
+    const d = document.createElement('div');
+    d.className = 'a';
+    d.dataset.at = 'w:miles+' + (i * 0.05).toFixed(2); d.dataset.fx = 'pop';
+    d.style.cssText = `left:${60 + (i % 6) * 165}px;top:${960 + Math.floor(i / 6) * 0}px;width:120px;height:150px;border-radius:14px;` +
+      `background:linear-gradient(150deg,#8b5cf6,#4f8cff);box-shadow:0 10px 30px rgba(0,0,0,.45);` + (i >= 6 ? 'display:none' : '');
+    g.appendChild(d);
+  }
+
+  // tiendas (n1)
+  const shops = document.getElementById('shops');
+  const icon = '<svg viewBox="0 0 24 24" width="62" height="62" fill="none" stroke="#c9d2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 13v8h14v-8M10 21v-5h4v5"/></svg>';
+  for (let i = 0; i < 14; i++) {
+    const d = document.createElement('div');
+    d.className = 'a shop'; d.dataset.at = 'w:miles+' + (i * 0.04).toFixed(2); d.dataset.fx = 'pop';
+    d.style.left = (52 + (i % 7) * 140) + 'px'; d.style.top = (Math.floor(i / 7) * 135) + 'px';
+    d.innerHTML = icon; d.dataset.k = i; shops.appendChild(d);
+  }
+
+  // destellos (n2)
+  const sp = document.getElementById('sparks');
+  for (let i = 0; i < 10; i++) {
+    const d = document.createElement('div');
+    d.className = 'spark';
+    d.innerHTML = '<svg viewBox="0 0 24 24" width="28" height="28" fill="#ffd34d"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>';
+    d.dataset.ang = (i / 10) * Math.PI * 2; sp.appendChild(d);
+  }
+
+  // estrellas del fondo
+  const st = document.getElementById('stars');
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 60; i++) {
+    const d = document.createElement('div'); d.className = 'star';
+    d.dataset.x = rnd() * 1080; d.dataset.y = rnd() * 1920; d.dataset.s = 0.4 + rnd() * 1.2; d.dataset.p = rnd() * 6.28;
+    st.appendChild(d);
+  }
+
+  // elementos animados: calcula su instante de entrada
+  document.querySelectorAll('.scene').forEach(sc => {
+    const seg = segByScene[sc.dataset.scene];
+    sc.querySelectorAll('[data-at]').forEach(el => { el._t = resolveAt(el.dataset.at, seg); animEls.push(el); });
+  });
+
+  buildChunks();
+}
+
+function wordTime(seg, needle) {
+  const ws = TL.words.filter(w => w.seg === seg.i);
+  const n = norm(needle);
+  const w = ws.find(w => norm(w.w).startsWith(n));
+  if (!w) { console.warn('palabra no encontrada', needle); return seg.start; }
+  return w.start;
+}
+function resolveAt(s, seg) {
+  if (s.startsWith('w:')) {
+    const m = s.slice(2).match(/^(.+?)(?:\+([\d.]+))?$/);
+    return wordTime(seg, m[1]) + (m[2] ? +m[2] : 0) - 0.05;
+  }
+  return seg.start + parseFloat(s) - 0.1;
+}
+
+// ---------- subtítulos ----------
+function buildChunks() {
+  const W = TL.words; let cur = [];
+  const flush = () => { if (cur.length) chunks.push(cur); cur = []; };
+  W.forEach((w, i) => {
+    if (cur.length && w.seg !== cur[0].seg) flush();
+    cur.push(w);
+    const next = W[i + 1];
+    const chars = cur.reduce((a, x) => a + x.w.length + 1, 0);
+    const keyCont = next && w.key && next.key && next.seg === w.seg;  // no partir un bloque clave
+    if (keyCont) return;
+    if (/[.?!…:]$/.test(w.w)) flush();
+    else if (/,$/.test(w.w) && cur.length >= 3) flush();
+    else if (cur.length >= 5 || chars >= 24) flush();
+  });
+  flush();
+  chunks.forEach((c, i) => { c.start = c[0].start - 0.06; c.end = i + 1 < chunks.length ? chunks[i + 1][0].start - 0.06 : c[c.length - 1].end + 1.2; });
+}
+
+function renderCaption(t) {
+  const cap = document.getElementById('cap');
+  const i = chunks.findIndex(c => t >= c.start && t < c.end);
+  if (i !== capIdx) {
+    capIdx = i; cap.innerHTML = '';
+    if (i < 0) return;
+    let box = null;
+    chunks[i].forEach((w, j) => {
+      const sp = document.createElement('span'); sp.className = 'w'; sp.textContent = w.w; sp._w = w;
+      if (w.key) {
+        box = document.createElement('span'); box.className = 'key'; cap.appendChild(box); box.appendChild(sp);
+      } else {
+        cap.appendChild(sp);
+      }
+      if (chunks[i][j + 1]) cap.appendChild(document.createTextNode(' '));
+    });
+  }
+  if (i < 0) return;
+  // palabra actual = la última que ha empezado
+  let nowW = null;
+  chunks[i].forEach(w => { if (t >= w.start - 0.03) nowW = w; });
+  cap.querySelectorAll('.w').forEach(sp => {
+    const k = prog(t, sp._w.start - 0.06, 0.14);
+    sp.style.opacity = k;
+    sp.style.transform = `translateY(${(1 - eOut(k)) * 14}px)`;
+    sp.classList.toggle('now', sp._w === nowW);
+  });
+  cap.querySelectorAll('.key').forEach(b => {
+    const first = b.querySelector('.w')._w;
+    const k = prog(t, first.start - 0.06, 0.2);
+    b.style.opacity = k; b.style.transform = `scale(${0.85 + 0.15 * eBack(k)})`;
+  });
+  // el bloque entero entra/sale suave
+  const c = chunks[i];
+  const fin = prog(t, c.end - 0.12, 0.12);
+  cap.style.opacity = 1 - fin;
+}
+
+// ---------- fx de entrada ----------
+function applyFx(el, t) {
+  const k = prog(t, el._t, el.dataset.fx === 'pop' ? 0.5 : 0.45);
+  const o = clamp(k * 2.2);
+  let tr = '';
+  switch (el.dataset.fx) {
+    case 'pop': tr = `scale(${k <= 0 ? 0.4 : 0.4 + 0.6 * eBack(k)})`; break;
+    case 'up': tr = `translateY(${(1 - eOut(k)) * 90}px)`; break;
+    case 'left': tr = `translateX(${(1 - eOut(k)) * -140}px)`; break;
+    case 'right': tr = `translateX(${(1 - eOut(k)) * 140}px)`; break;
+    default: tr = '';
+  }
+  el.style.opacity = o;
+  el.style.transform = tr;
+}
+
+// ---------- fotograma ----------
+function render(t) {
+  // fondo
+  const b = (id, x, y) => { const e = document.getElementById(id); e.style.left = x + 'px'; e.style.top = y + 'px'; };
+  b('b1', -200 + Math.sin(t * 0.21) * 140, 200 + Math.cos(t * 0.17) * 160);
+  b('b2', 560 + Math.cos(t * 0.19) * 140, 900 + Math.sin(t * 0.23) * 200);
+  b('b3', 300 + Math.sin(t * 0.13) * 260, 1400 + Math.cos(t * 0.15) * 120);
+  document.querySelectorAll('.star').forEach(s => {
+    const y = (+s.dataset.y - t * 14 * s.dataset.s + 1920) % 1920;
+    s.style.left = s.dataset.x + 'px'; s.style.top = y + 'px';
+    s.style.opacity = 0.25 + 0.35 * Math.sin(t * 1.5 + +s.dataset.p);
+  });
+
+  // escenas
+  const segs = TL.segments;
+  segs.forEach((s, i) => {
+    const el = sceneEls[s.scene]; if (!el) return;
+    const a = s.start - 0.25;
+    const z = i + 1 < segs.length ? segs[i + 1].start - 0.2 : TL.duration + 10;
+    const kin = prog(t, a, 0.3), kout = prog(t, z, 0.25);
+    const vis = t >= a - 0.01 && t < z + 0.3;
+    el.style.display = vis ? 'block' : 'none';
+    el.style.opacity = kin * (1 - kout);
+    el.style.transform = `scale(${1 + 0.06 * kout}) translateY(${-40 * kout}px)`;
+    // leve flotación
+    if (vis) el.firstElementChild && null;
+  });
+  animEls.forEach(el => { if (el.closest('.scene').style.display !== 'none') applyFx(el, t); });
+
+  sceneExtras(t);
+  renderCaption(t);
+}
+
+function sceneExtras(t) {
+  const S = segByScene;
+  // intro: brillo en la tarjeta 1
+  if (S.intro) {
+    const k = prog(t, wordTime(S.intro, 'sorprender') - 0.05, 0.4);
+    const c1 = document.getElementById('card1');
+    c1.classList.toggle('glow', k > 0);
+    if (k > 0) c1.style.transform = `scale(${1 + 0.12 * eBack(k)}) rotate(${-4 * k}deg)`;
+  }
+  // n5: contador x1 -> x1.000
+  if (S.n5) {
+    const a = wordTime(S.n5, 'miles'); const k = eOut(prog(t, a, 1.2));
+    const n = Math.max(1, Math.round(1 + 999 * k));
+    document.getElementById('n5count').textContent = 'x' + n.toLocaleString('es-ES');
+  }
+  // n4: anillo girando
+  if (S.n4) document.getElementById('ring').style.transform = `rotate(${(t - S.n4.start) * 40}deg)`;
+  // n3: barras creciendo
+  if (S.n3) {
+    const a = wordTime(S.n3, 'envejece');
+    document.querySelectorAll('#bars .bar').forEach((bEl, i) => {
+      const k = eOut(prog(t, a + i * 0.12, 0.5)); bEl.style.height = (30 + i * 26) * k + 'px';
+    });
+  }
+  // n2: vistas, semana, destellos
+  if (S.n2) {
+    const k = eOut(prog(t, S.n2.start + 0.4, S.n2.end - S.n2.start));
+    const v = Math.round(120000 * k);
+    document.getElementById('views').textContent = v >= 1000 ? (v / 1000).toFixed(v >= 100000 ? 0 : 1).replace('.', ',') + ' mil' : v;
+    const ws = wordTime(S.n2, 'semana');
+    document.querySelectorAll('#week .day').forEach((d, i) => d.classList.toggle('on', t > ws + 0.25 + i * 0.09));
+    const ia = wordTime(S.n2, 'inteligencia');
+    const kb = prog(t, ia, 0.9);
+    document.getElementById('iaBadge').style.transform = kb > 0 ? `scale(${1 + 0.25 * Math.sin(kb * Math.PI)})` : document.getElementById('iaBadge').style.transform;
+    document.querySelectorAll('.spark').forEach(sp => {
+      const ang = +sp.dataset.ang; const r = 120 + 330 * eOut(kb);
+      sp.style.left = (540 - 14 + Math.cos(ang) * r) + 'px'; sp.style.top = (550 - 14 + Math.sin(ang) * r * 1.1) + 'px';
+      sp.style.opacity = kb > 0 ? 1 - kb * 0.8 : 0;
+      sp.style.transform = `scale(${0.6 + kb})`;
+    });
+  }
+  // n1: tiendas que se encienden
+  if (S.n1) {
+    const a = wordTime(S.n1, 'necesitan');
+    document.querySelectorAll('.shop').forEach(d => d.classList.toggle('on', t > a + (+d.dataset.k % 7) * 0.05 + Math.floor(+d.dataset.k / 7) * 0.1));
+  }
+  // outro: escribir comentario y pulsar seguir
+  if (S.outro) {
+    const txt = '¡El número 1!';
+    const a = wordTime(S.outro, 'escríbelo') + 0.3;
+    const n = Math.floor(clamp((t - a) / 0.07, 0, txt.length));
+    document.getElementById('typed').textContent = txt.slice(0, n);
+    document.getElementById('caret').style.opacity = Math.floor(t * 2.5) % 2 ? 1 : 0;
+    const pk = document.getElementById('pk1');
+    pk.classList.toggle('glow', t > a + 0.3);
+    const f = wordTime(S.outro, 'sígueme') + 0.9;
+    const fo = document.getElementById('follow');
+    const pressed = t > f;
+    fo.textContent = pressed ? 'Siguiendo' : 'Seguir';
+    fo.style.background = pressed ? 'var(--green)' : 'var(--blue)';
+    fo.style.color = pressed ? '#04210f' : '#fff';
+    const fi = document.getElementById('finger');
+    const tap = prog(t, f - 0.15, 0.3);
+    if (t > f - 0.15) fi.style.transform = `translateY(${-30 * Math.sin(tap * Math.PI)}px) scale(${1 - 0.08 * Math.sin(tap * Math.PI)})`;
+  }
+}
+
+window.init = init; window.render = render;
+</script>
+</body>
+</html>
