@@ -1,0 +1,20 @@
+{
+  "title": "¿Sabías qué? El villano al que nadie quería contratar",
+  "voice": {
+    "voice_id": "FhYLMWssrTVwXrHwcCYd",
+    "name": "George - Cinematic Narrator",
+    "model_id": "eleven_multilingual_v2",
+    "voice_settings": { "stability": 0.4, "similarity_boost": 0.8, "style": 0.45, "use_speaker_boost": true }
+  },
+  "segments": [
+    { "scene": "intro",   "text": "¿Sabías que el villano que acaba de romper la *taquilla*… fue el actor al que *nadie* quería contratar?" },
+    { "scene": "box",     "text": "Avengers Doomsday acaba de lograr el mejor estreno de la historia en Estados Unidos: *365* *millones* en un solo fin de semana." },
+    { "scene": "mask",    "text": "Y debajo de la máscara del villano… está *Robert* *Downey* *Junior.*" },
+    { "scene": "prison",  "text": "Pero hace veinticinco años su vida era otra. Arrestos. Adicciones. Y casi un año en *prisión.*" },
+    { "scene": "reject",  "text": "Ninguna aseguradora quería cubrirlo. Nadie quería *arriesgar* una película con él…" },
+    { "scene": "help",    "text": "hasta que un amigo, Mel Gibson, *pagó* *su* *seguro* para que pudiera volver a trabajar." },
+    { "scene": "hero",    "text": "En 2008, Marvel tampoco lo quería para Iron Man. Pero el director *insistió*… y lo cambió todo." },
+    { "scene": "oscar",   "text": "Después llegó un *Oscar.* Y hoy vuelve… como el *villano* más grande de Marvel." },
+    { "scene": "outro",   "text": "Tu pasado no decide tu *final.* Lo decide lo que haces a partir de *hoy.* Sígueme para más *¿Sabías* *qué?*" }
+  ]
+}
