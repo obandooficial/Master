@@ -18,3 +18,10 @@ node render.js --stills 5,20,40   # capturas sueltas para revisar
 
 La key de ElevenLabs no está en el código: en la sesión en la nube la añade el proxy.
 Necesita los permisos **Text to Speech** y **Voices (read)**.
+
+## Voz con el conector de ElevenLabs
+Si la voz se genera con el conector (voz "Isaac", modelo eleven_multilingual_v2), guarda el MP3 como
+`build/voice_raw.mp3` y los tiempos por palabra en `build/voice_words.txt` (copia en `voice_words.txt`), y luego:
+```bash
+python3 import_voice.py && node render.js
+```

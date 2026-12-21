@@ -1,14 +1,15 @@
 {
   "title": "5 negocios en tendencia para emprender en 2027",
   "voice": {
-    "voice_id": "pNInz6obpgDQGcFmaJgB",
+    "voice_id": "SJwqr0n8lWUMmoDZMkDN",
     "model_id": "eleven_multilingual_v2",
     "voice_settings": {
       "stability": 0.45,
       "similarity_boost": 0.8,
       "style": 0.35,
       "use_speaker_boost": true
-    }
+    },
+    "name": "Isaac - Social Media Narrator (Mexican)"
   },
   "segments": [
     {
