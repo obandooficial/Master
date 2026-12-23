@@ -49,6 +49,8 @@ export const visualSchema = z.discriminatedUnion("tipo", [
     /** `una`: cada palabra releva a la anterior. `apiladas`: se van sumando de arriba abajo. */
     modo: z.enum(["una", "apiladas"]).default("una"),
     adorno: z.enum(["ninguno", "filas", "rayos"]).default("ninguno"),
+    /** Los adornos se desvanecen donde acaban las letras, para no pasar por detrás de la persona. */
+    despejado: z.boolean().default(false),
     /** Banda del lienzo que ocupan, en píxeles. */
     arriba: z.number().default(90),
     alto: z.number().default(430),

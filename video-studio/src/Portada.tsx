@@ -15,7 +15,7 @@ export const Portada: React.FC<PropsVideo> = ({ montaje }) => {
       <AbsoluteFill style={{ background: paletas.negro.fondo }}>
         <Plano src={fondo} segundo={plano.segundo} />
         <AbsoluteFill style={{ background: "rgba(10,10,10,0.45)" }} />
-        <BloqueTitular {...titular} paleta={paletas.negro} maximo={{ cuerpo: 480, alto: 800 }} />
+        <BloqueTitular {...titular} paleta={paletas.negro} maximo={{ cuerpo: 480, alto: 470 }} />
         <Plano src={persona} segundo={plano.segundo} transparente />
       </AbsoluteFill>
     );

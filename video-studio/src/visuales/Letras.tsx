@@ -126,7 +126,7 @@ const Rayos: React.FC<{ desde: number }> = ({ desde }) => {
   );
 };
 
-export const Letras: React.FC<Datos> = ({ palabras, modo, adorno, arriba, alto }) => {
+export const Letras: React.FC<Datos> = ({ palabras, modo, adorno, despejado, arriba, alto }) => {
   const { montaje, indice, duracion, aFrame } = useToma();
   const cuando = (p?: string) => {
     const t = momentoDe(montaje.palabras, indice, p);
@@ -136,10 +136,13 @@ export const Letras: React.FC<Datos> = ({ palabras, modo, adorno, arriba, alto }
   const final = duracion + 60; // Aguanta hasta que la toma siguiente la tapa.
   const hueco = 26;
   const altoFila = modo === "apiladas" ? (alto - hueco * (palabras.length - 1)) / palabras.length : alto;
+  const mascara = despejado ? `linear-gradient(to bottom, black ${arriba + alto - 160}px, transparent ${arriba + alto}px)` : undefined;
   return (
     <>
-      {adorno === "filas" ? <Filas texto={palabras.at(-1)!.texto} /> : null}
-      {adorno === "rayos" ? <Rayos desde={entradas[0]!} /> : null}
+      <AbsoluteFill style={{ maskImage: mascara, WebkitMaskImage: mascara }}>
+        {adorno === "filas" ? <Filas texto={palabras.at(-1)!.texto} /> : null}
+        {adorno === "rayos" ? <Rayos desde={entradas[0]!} /> : null}
+      </AbsoluteFill>
       {palabras.map((p, i) => (
         <Gigante
           key={i}

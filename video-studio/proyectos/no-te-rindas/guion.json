@@ -108,15 +108,16 @@
       "visual": {
         "tipo": "letras",
         "adorno": "filas",
-        "arriba": 330,
-        "alto": 620,
+        "arriba": 190,
+        "alto": 470,
         "palabras": [
           {
             "texto": "FUERTE",
             "cuando": "siendo",
             "color": "rojo"
           }
-        ]
+        ],
+        "despejado": true
       },
       "efectos": [
         {
@@ -230,8 +231,8 @@
       },
       "visual": {
         "tipo": "letras",
-        "arriba": 480,
-        "alto": 480,
+        "arriba": 325,
+        "alto": 410,
         "palabras": [
           {
             "texto": "RESPIRA",
@@ -354,14 +355,15 @@
       "visual": {
         "tipo": "letras",
         "adorno": "rayos",
-        "arriba": 300,
-        "alto": 560,
+        "arriba": 190,
+        "alto": 470,
         "palabras": [
           {
             "texto": "NO TE RINDAS",
             "cuando": "Dios"
           }
-        ]
+        ],
+        "despejado": true
       },
       "firma": true
     }
