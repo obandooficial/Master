@@ -52,7 +52,7 @@ El avatar se pide sobre fondo verde y se recorta en local. Solo se generan los s
 En vez de `avatar`, una toma puede llevar `escena`: un clip ya animado y con su propio fondo, guardado en `proyectos/<nombre>/planos/<plano>.mp4`. El sistema separa a la persona en tu equipo, sin coste, y coloca letras gigantes entre ella y el fondo (visual `letras`). `proyectos/no-te-rindas` es el ejemplo.
 
 - `inicio` es el segundo de la narración en que empieza el clip. De él depende que los labios cuadren.
-- `zoom`, `foco` y `golpes` mueven la cámara. Varios planos de la misma sesión dan el efecto de varias cámaras.
+- `zoom`, `foco` y `golpes` mueven la cámara. Varios planos de la misma sesión dan el efecto de varias cámaras. `baja` desplaza la imagen hacia abajo cuando la cabeza no deja sitio a las letras.
 - Una `musica.wav` (o mp3, m4a) en la carpeta del proyecto sustituye a la música sintetizada; su volumen va en `musica` dentro del guion.
 
 ## Control del gasto

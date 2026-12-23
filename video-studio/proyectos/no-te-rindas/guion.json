@@ -15,21 +15,22 @@
         "escúchame"
       ],
       "escena": {
-        "plano": "primer-plano-1",
+        "plano": "frente-1",
         "inicio": 0,
         "zoom": [
           1,
-          1.07
+          1.04
         ],
         "foco": [
           50,
-          40
-        ]
+          45
+        ],
+        "baja": 250
       },
       "visual": {
         "tipo": "letras",
-        "arriba": 130,
-        "alto": 500,
+        "arriba": 165,
+        "alto": 420,
         "palabras": [
           {
             "texto": "¿RENDIRTE?",
@@ -56,10 +57,10 @@
         "débil"
       ],
       "escena": {
-        "plano": "lateral",
+        "plano": "perfil",
         "inicio": 3.2,
         "zoom": [
-          1.05,
+          1.04,
           1
         ],
         "foco": [
@@ -69,7 +70,7 @@
       },
       "visual": {
         "tipo": "letras",
-        "arriba": 190,
+        "arriba": 195,
         "alto": 560,
         "palabras": [
           {
@@ -97,14 +98,11 @@
         "inicio": 5.6,
         "zoom": [
           1,
-          1.1
+          1.04
         ],
         "foco": [
           48,
           45
-        ],
-        "golpes": [
-          "fuerte"
         ]
       },
       "visual": {
@@ -135,20 +133,20 @@
         "aguantado"
       ],
       "escena": {
-        "plano": "primer-plano-2",
+        "plano": "tres-cuartos",
         "inicio": 9.0,
         "zoom": [
-          1.1,
-          1.02
+          1.04,
+          1
         ],
         "foco": [
-          50,
-          40
+          55,
+          30
         ]
       },
       "visual": {
         "tipo": "letras",
-        "arriba": 70,
+        "arriba": 130,
         "alto": 540,
         "palabras": [
           {
@@ -180,15 +178,15 @@
         "Dios"
       ],
       "escena": {
-        "plano": "primer-plano-2",
+        "plano": "tres-cuartos",
         "inicio": 9.0,
         "zoom": [
-          1.14,
-          1.2
+          1.03,
+          1.06
         ],
         "foco": [
-          50,
-          40
+          55,
+          30
         ]
       },
       "visual": {
@@ -219,25 +217,21 @@
         "más"
       ],
       "escena": {
-        "plano": "medio",
-        "inicio": 13.1,
+        "plano": "abierto",
+        "inicio": 13.0,
         "zoom": [
           1,
-          1.04
+          1.05
         ],
         "foco": [
-          50,
-          28
-        ],
-        "golpes": [
-          "levántate",
-          "paso"
+          48,
+          50
         ]
       },
       "visual": {
         "tipo": "letras",
-        "arriba": 190,
-        "alto": 470,
+        "arriba": 480,
+        "alto": 480,
         "palabras": [
           {
             "texto": "RESPIRA",
@@ -306,22 +300,23 @@
         "sigas"
       ],
       "escena": {
-        "plano": "medio",
-        "inicio": 13.1,
+        "plano": "frente-2",
+        "inicio": 17.5,
         "zoom": [
-          1.22,
-          1.16
+          1.03,
+          1
         ],
         "foco": [
           50,
-          28
-        ]
+          45
+        ],
+        "baja": 250
       },
       "visual": {
         "tipo": "letras",
         "adorno": "filas",
-        "arriba": 110,
-        "alto": 600,
+        "arriba": 130,
+        "alto": 430,
         "palabras": [
           {
             "texto": "SIGUE",
@@ -345,22 +340,22 @@
         "bendiga"
       ],
       "escena": {
-        "plano": "medio",
-        "inicio": 13.1,
+        "plano": "general-2",
+        "inicio": 19.0,
         "zoom": [
-          1.05,
+          1.04,
           1
         ],
         "foco": [
-          50,
-          30
+          48,
+          40
         ]
       },
       "visual": {
         "tipo": "letras",
         "adorno": "rayos",
-        "arriba": 70,
-        "alto": 540,
+        "arriba": 300,
+        "alto": 560,
         "palabras": [
           {
             "texto": "NO TE RINDAS",

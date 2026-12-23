@@ -56,15 +56,22 @@ export const Escena: React.FC<{ escena: DatosEscena; children: React.ReactNode }
   const segundo = toma.ini - escena.inicio;
   const golpes = escena.golpes.reduce((s, g) => s + 0.07 * entrar(frame, aFrame(momentoDe(montaje.palabras, indice, g)!) - 1, 8), 0);
   const zoom = interpolate(frame, [0, duracion], escena.zoom, { extrapolateRight: "clamp" }) + golpes;
+  const { baja } = escena;
+  const bajar = { transform: `translateY(${baja}px)` };
   const origen = `${escena.foco[0]}% ${escena.foco[1]}%`;
   return (
     <>
       <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: origen }}>
-        <Plano src={fondo} segundo={segundo} />
+        <AbsoluteFill style={bajar}>
+          <Plano src={fondo} segundo={segundo} />
+        </AbsoluteFill>
+        {baja ? <AbsoluteFill style={{ background: `linear-gradient(to bottom, ${marca.negro} ${baja}px, rgba(10,10,10,0) ${baja + 260}px)` }} /> : null}
         <AbsoluteFill style={{ background: marca.negro, opacity: 0.42 * entrar(frame, 0, 10) }} />
         {/* Las letras se mueven menos que la persona: eso les da distancia. */}
         <AbsoluteFill style={{ transform: `scale(${1 / (1 + (zoom - 1) * 0.6)})`, transformOrigin: origen }}>{children}</AbsoluteFill>
-        <Plano src={persona} segundo={segundo} transparente />
+        <AbsoluteFill style={bajar}>
+          <Plano src={persona} segundo={segundo} transparente />
+        </AbsoluteFill>
       </AbsoluteFill>
       <AbsoluteFill style={{ background: "linear-gradient(to bottom, rgba(10,10,10,0) 55%, rgba(10,10,10,0.6) 73%, rgba(10,10,10,0.7))" }} />
       <Motas reloj={Math.round(toma.ini * FPS) + frame} />

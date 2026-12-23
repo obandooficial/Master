@@ -70,6 +70,8 @@ const escenaSchema = z.object({
   zoom: z.tuple([z.number().min(1), z.number().min(1)]).default([1, 1.05]),
   /** Punto del encuadre, en porcentaje, hacia el que se acerca la cámara. */
   foco: z.tuple([z.number(), z.number()]).default([50, 35]),
+  /** Píxeles que baja la imagen para dejar sitio a las letras sobre la cabeza. El hueco se funde a negro. */
+  baja: z.number().min(0).default(0),
   /** Palabras en las que la cámara da un salto hacia delante. */
   golpes: z.array(z.string()).default([]),
 });
