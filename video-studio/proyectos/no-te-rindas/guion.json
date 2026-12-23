@@ -29,8 +29,8 @@
       },
       "visual": {
         "tipo": "letras",
-        "arriba": 165,
-        "alto": 420,
+        "arriba": 150,
+        "alto": 225,
         "palabras": [
           {
             "texto": "¿RENDIRTE?",
@@ -66,12 +66,13 @@
         "foco": [
           45,
           25
-        ]
+        ],
+        "baja": 230
       },
       "visual": {
         "tipo": "letras",
-        "arriba": 195,
-        "alto": 560,
+        "arriba": 165,
+        "alto": 255,
         "palabras": [
           {
             "texto": "DÉBIL",
@@ -143,12 +144,13 @@
         "foco": [
           55,
           30
-        ]
+        ],
+        "baja": 220
       },
       "visual": {
         "tipo": "letras",
-        "arriba": 130,
-        "alto": 540,
+        "arriba": 165,
+        "alto": 320,
         "palabras": [
           {
             "texto": "LAS DUDAS",
@@ -164,7 +166,8 @@
             "texto": "EL DOLOR",
             "cuando": "has"
           }
-        ]
+        ],
+        "despejado": true
       },
       "efectos": [
         {
@@ -188,19 +191,21 @@
         "foco": [
           55,
           30
-        ]
+        ],
+        "baja": 220
       },
       "visual": {
         "tipo": "letras",
         "adorno": "rayos",
-        "arriba": 150,
-        "alto": 500,
+        "arriba": 165,
+        "alto": 320,
         "palabras": [
           {
             "texto": "DIOS SÍ",
             "cuando": "Dios"
           }
-        ]
+        ],
+        "despejado": true
       },
       "efectos": [
         {
@@ -296,13 +301,14 @@
     },
     {
       "seccion": "cta",
-      "texto": "Te animo a que sigas.",
+      "texto": "Hay personas que confían en ti.",
       "destacar": [
-        "sigas"
+        "confían",
+        "ti"
       ],
       "escena": {
-        "plano": "frente-2",
-        "inicio": 17.5,
+        "plano": "frente-3",
+        "inicio": 17.8,
         "zoom": [
           1.03,
           1
@@ -315,13 +321,16 @@
       },
       "visual": {
         "tipo": "letras",
-        "adorno": "filas",
-        "arriba": 130,
-        "alto": 430,
+        "arriba": 150,
+        "alto": 225,
         "palabras": [
           {
-            "texto": "SIGUE",
-            "cuando": "animo",
+            "texto": "CONFÍAN",
+            "cuando": "confían"
+          },
+          {
+            "texto": "EN TI",
+            "cuando": "en",
             "color": "rojo"
           }
         ]
@@ -329,42 +338,210 @@
       "efectos": [
         {
           "tipo": "golpe",
-          "cuando": "sigas"
+          "cuando": "ti"
         }
       ]
     },
     {
       "seccion": "cta",
-      "texto": "Y que Dios te bendiga.",
+      "texto": "En estas navidades no te rindas,",
       "destacar": [
-        "Dios",
-        "bendiga"
+        "navidades",
+        "rindas"
       ],
       "escena": {
-        "plano": "general-2",
-        "inicio": 19.0,
+        "plano": "abierto-2",
+        "inicio": 20.2,
         "zoom": [
-          1.04,
+          1,
+          1.04
+        ],
+        "foco": [
+          48,
+          50
+        ]
+      },
+      "visual": {
+        "tipo": "letras",
+        "arriba": 325,
+        "alto": 410,
+        "palabras": [
+          {
+            "texto": "NAVIDAD",
+            "cuando": "navidades"
+          },
+          {
+            "texto": "NO TE RINDAS",
+            "cuando": "no",
+            "color": "rojo"
+          }
+        ]
+      },
+      "efectos": [
+        {
+          "tipo": "golpe",
+          "cuando": "rindas"
+        }
+      ]
+    },
+    {
+      "seccion": "cta",
+      "texto": "y en este 2027, menos.",
+      "destacar": [
+        "2027",
+        "menos"
+      ],
+      "visual": {
+        "tipo": "letras",
+        "adorno": "filas",
+        "arriba": 560,
+        "alto": 620,
+        "palabras": [
+          {
+            "texto": "2027",
+            "cuando": "2027",
+            "color": "rojo"
+          }
+        ]
+      },
+      "transicion": "barrido",
+      "efectos": [
+        {
+          "tipo": "barrido"
+        },
+        {
+          "tipo": "golpe",
+          "cuando": "2027"
+        }
+      ]
+    },
+    {
+      "seccion": "cta",
+      "texto": "Lo que sueñas todavía te está esperando.",
+      "destacar": [
+        "sueñas",
+        "esperando"
+      ],
+      "escena": {
+        "plano": "horizonte",
+        "inicio": 24.8,
+        "zoom": [
+          1,
+          1.08
+        ],
+        "foco": [
+          45,
+          30
+        ],
+        "baja": 230
+      },
+      "visual": {
+        "tipo": "letras",
+        "arriba": 165,
+        "alto": 255,
+        "palabras": [
+          {
+            "texto": "TUS SUEÑOS",
+            "cuando": "sueñas"
+          },
+          {
+            "texto": "TE ESPERAN",
+            "cuando": "te",
+            "color": "rojo"
+          }
+        ]
+      },
+      "efectos": [
+        {
+          "tipo": "subida"
+        }
+      ]
+    },
+    {
+      "seccion": "cta",
+      "texto": "Así que, adelante.",
+      "destacar": [
+        "adelante"
+      ],
+      "escena": {
+        "plano": "general-3",
+        "inicio": 27.3,
+        "zoom": [
+          1,
+          1.02
+        ],
+        "foco": [
+          48,
+          45
+        ]
+      },
+      "visual": {
+        "tipo": "letras",
+        "adorno": "filas",
+        "despejado": true,
+        "arriba": 190,
+        "alto": 470,
+        "palabras": [
+          {
+            "texto": "ADELANTE",
+            "cuando": "adelante"
+          }
+        ]
+      },
+      "efectos": [
+        {
+          "tipo": "golpe",
+          "cuando": "adelante"
+        }
+      ]
+    },
+    {
+      "seccion": "cta",
+      "texto": "¡Tú puedes!",
+      "destacar": [
+        "puedes"
+      ],
+      "escena": {
+        "plano": "general-3",
+        "inicio": 27.3,
+        "zoom": [
+          1.03,
           1
         ],
         "foco": [
           48,
-          40
+          45
         ]
       },
       "visual": {
         "tipo": "letras",
         "adorno": "rayos",
-        "arriba": 190,
-        "alto": 470,
+        "despejado": true,
+        "modo": "apiladas",
+        "arriba": 150,
+        "alto": 520,
         "palabras": [
           {
+            "texto": "2027",
+            "cuando": "tú",
+            "color": "rojo"
+          },
+          {
             "texto": "NO TE RINDAS",
-            "cuando": "Dios"
+            "cuando": "puedes"
           }
-        ],
-        "despejado": true
+        ]
       },
+      "efectos": [
+        {
+          "tipo": "golpe",
+          "cuando": "tú"
+        },
+        {
+          "tipo": "golpe",
+          "cuando": "puedes"
+        }
+      ],
       "firma": true
     }
   ],
@@ -386,13 +563,14 @@
     "volumenConVoz": 0.42
   },
   "copy": {
-    "texto": "Si hoy has pensado en rendirte, este mensaje es para ti.\n\nNo estás cansado por ser débil. Estás cansado porque llevas mucho tiempo siendo fuerte.\n\nRespira. Levántate. Y da un paso más. Solo uno.\n\nEnvíaselo a esa persona que hoy necesita escucharlo. Te animo a que sigas, y que Dios te bendiga.",
+    "texto": "Si hoy has pensado en rendirte, este mensaje es para ti.\n\nNo estás cansado por ser débil. Estás cansado porque llevas mucho tiempo siendo fuerte.\n\nRespira. Levántate. Y da un paso más. Solo uno.\n\nHay personas que confían en ti. En estas navidades no te rindas, y en este 2027, menos. Lo que sueñas todavía te está esperando.\n\nEnvíaselo a esa persona que hoy necesita escucharlo. ¡Tú puedes!",
     "hashtags": [
       "#motivacion",
       "#noterindas",
-      "#fe",
+      "#2027",
       "#superacion",
-      "#Dios"
+      "#navidad"
     ]
-  }
+  },
+  "cola": 1.7
 }

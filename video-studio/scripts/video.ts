@@ -11,7 +11,7 @@ import { alinear, cortarTomas, tramosDeAvatar } from "./sincronia.ts";
 import { prepararPlanos } from "./planos.ts";
 import { envolvente, generarVoz } from "./voz.ts";
 
-const COLA = 0.9; // Segundos que respira el vídeo tras la última palabra.
+const COLA = 0.9; // Segundos que respira el vídeo tras la última palabra, si el guion no dice otra cosa.
 
 const remotion = (...args: string[]) => {
   const r = spawnSync("npx", ["remotion", ...args], { stdio: "inherit" });
@@ -76,7 +76,7 @@ await ejecutar(async () => {
   const { wav, oidas } = await generarVoz(slug, guion);
   const durVoz = duracionDe(wav);
   const palabras = alinear(guion, oidas, durVoz);
-  const duracion = Math.ceil((palabras.at(-1)!.fin + COLA) * FPS) / FPS;
+  const duracion = Math.ceil((palabras.at(-1)!.fin + (guion.cola ?? COLA)) * FPS) / FPS;
   const tomas = cortarTomas(guion, palabras, duracion);
   if (duracion < 30 || duracion > 50) console.warn(`  Aviso: dura ${duracion.toFixed(0)} s; lo habitual son 35-45 s.`);
 

@@ -115,6 +115,8 @@ export const guionSchema = z.object({
   }),
   /** Volumen de `proyectos/<nombre>/musica.*`, si el proyecto trae su propia música. */
   musica: z.object({ volumen: z.number(), volumenConVoz: z.number() }).optional(),
+  /** Segundos que aguanta el final tras la última palabra. */
+  cola: z.number().min(0).optional(),
   copy: z.object({ texto: z.string(), hashtags: z.array(z.string()) }),
 });
 export type Guion = z.infer<typeof guionSchema>;
