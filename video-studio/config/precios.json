@@ -1,0 +1,15 @@
+{
+  "consultado": "2026-12-23",
+  "moneda": "USD",
+  "voz": {
+    "local": { "porMilCaracteres": 0 },
+    "grabacion": { "porMilCaracteres": 0 },
+    "elevenlabs": { "porMilCaracteres": 0.08, "fuente": "https://elevenlabs.io/pricing/api" }
+  },
+  "avatar": {
+    "foto": { "porSegundo": 0 },
+    "manual": { "porSegundo": 0 },
+    "heygen": { "porSegundo": 0.1, "fuente": "https://developers.heygen.com/docs/pricing" },
+    "fal": { "porSegundo": 0.0562, "fuente": "https://fal.ai/docs/model-api-reference/video-generation-api/kling-video-ai-avatar-v2.md" }
+  }
+}

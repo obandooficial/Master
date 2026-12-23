@@ -1,0 +1,151 @@
+{
+  "titulo": "Este vídeo se editó solo",
+  "tema": "Cómo un sistema de vídeo con avatar quita horas de edición",
+  "ganchos": [
+    "Este vídeo se editó solo.",
+    "No he tocado un editor de vídeo para hacer esto.",
+    "Tu próximo reel puede montarse mientras duermes."
+  ],
+  "tomas": [
+    {
+      "seccion": "gancho",
+      "texto": "Este vídeo se editó solo.",
+      "destacar": ["solo"],
+      "fondo": "crema",
+      "avatar": "completo",
+      "visual": { "tipo": "titular", "lineas": ["Este vídeo", "se editó", "solo."] },
+      "efectos": [{ "tipo": "golpe", "cuando": "solo" }]
+    },
+    {
+      "seccion": "problema",
+      "texto": "Grabar, cortar y subtitular un reel",
+      "fondo": "negro",
+      "visual": {
+        "tipo": "lista",
+        "elementos": [
+          { "titulo": "Grabar", "cuando": "grabar" },
+          { "titulo": "Cortar", "cuando": "cortar" },
+          { "titulo": "Subtitular", "cuando": "subtitular" }
+        ]
+      },
+      "transicion": "barrido",
+      "efectos": [
+        { "tipo": "barrido" },
+        { "tipo": "clic", "cuando": "cortar" },
+        { "tipo": "clic", "cuando": "subtitular" }
+      ]
+    },
+    {
+      "seccion": "problema",
+      "texto": "te puede comer la tarde entera.",
+      "destacar": ["tarde", "entera"],
+      "fondo": "rojo",
+      "visual": { "tipo": "cifra", "desde": 15, "hasta": 21, "formato": "hora", "etiqueta": "Un solo reel" },
+      "efectos": [{ "tipo": "subida" }]
+    },
+    {
+      "seccion": "desarrollo",
+      "texto": "Yo ahora hago una sola cosa: escribo el guion.",
+      "destacar": ["guion"],
+      "fondo": "crema",
+      "avatar": "medio",
+      "visual": {
+        "tipo": "documento",
+        "titulo": "guion.json",
+        "lineas": ["Gancho", "Problema", "Desarrollo", "Solución", "Llamada a la acción"]
+      },
+      "transicion": "empuje",
+      "efectos": [{ "tipo": "barrido" }, { "tipo": "pop", "cuando": "guion" }]
+    },
+    {
+      "seccion": "desarrollo",
+      "texto": "La voz lo narra, y cada palabra cae en pantalla justo cuando suena.",
+      "destacar": ["palabra", "suena"],
+      "fondo": "negro",
+      "visual": { "tipo": "onda" },
+      "efectos": [{ "tipo": "pop", "cuando": "suena" }]
+    },
+    {
+      "seccion": "desarrollo",
+      "texto": "El código coloca los planos, los efectos y la música.",
+      "destacar": ["código"],
+      "fondo": "crema",
+      "visual": {
+        "tipo": "capas",
+        "elementos": [
+          { "titulo": "Guion", "cuando": "código" },
+          { "titulo": "Planos", "cuando": "planos" },
+          { "titulo": "Efectos", "cuando": "efectos" },
+          { "titulo": "Música", "cuando": "música" }
+        ]
+      },
+      "transicion": "barrido",
+      "efectos": [
+        { "tipo": "barrido" },
+        { "tipo": "clic", "cuando": "planos" },
+        { "tipo": "clic", "cuando": "efectos" },
+        { "tipo": "clic", "cuando": "música" }
+      ]
+    },
+    {
+      "seccion": "desarrollo",
+      "texto": "¿Cambio una frase? El vídeo se monta otra vez, completo.",
+      "destacar": ["completo"],
+      "fondo": "negro",
+      "visual": { "tipo": "cambio", "antes": "Se editó rápido", "despues": "Se editó solo" },
+      "efectos": [{ "tipo": "golpe", "cuando": "completo" }]
+    },
+    {
+      "seccion": "solucion",
+      "texto": "Y el truco no es la inteligencia artificial.",
+      "destacar": ["no"],
+      "fondo": "crema",
+      "avatar": "cerca",
+      "transicion": "empuje",
+      "efectos": [{ "tipo": "barrido" }]
+    },
+    {
+      "seccion": "solucion",
+      "texto": "Es tener un sistema: tu cara, tu voz y tu estilo, guardados una sola vez.",
+      "destacar": ["sistema"],
+      "fondo": "negro",
+      "visual": {
+        "tipo": "tarjetas",
+        "elementos": [
+          { "titulo": "Tu cara", "cuando": "cara", "icono": "avatar" },
+          { "titulo": "Tu voz", "cuando": "voz", "icono": "onda" },
+          { "titulo": "Tu estilo", "cuando": "estilo", "icono": "color" }
+        ]
+      },
+      "efectos": [
+        { "tipo": "pop", "cuando": "cara" },
+        { "tipo": "pop", "cuando": "voz" },
+        { "tipo": "pop", "cuando": "estilo" }
+      ]
+    },
+    {
+      "seccion": "cta",
+      "texto": "Si quieres montar el tuyo, comenta la palabra sistema",
+      "destacar": ["sistema"],
+      "fondo": "crema",
+      "avatar": "medio",
+      "visual": { "tipo": "comentario", "palabra": "SISTEMA" },
+      "transicion": "barrido",
+      "efectos": [{ "tipo": "barrido" }, { "tipo": "pop", "cuando": "sistema" }]
+    },
+    {
+      "seccion": "cta",
+      "texto": "y te cuento por dónde empezar.",
+      "fondo": "negro",
+      "avatar": "completo",
+      "visual": { "tipo": "titular", "lineas": ["Te cuento", "por dónde", "empezar."] },
+      "destacar": ["empezar"],
+      "efectos": [{ "tipo": "golpe", "cuando": "empezar" }]
+    }
+  ],
+  "portada": { "lineas": ["Este vídeo", "se editó", "solo"], "destacar": ["solo"] },
+  "copy": {
+    "texto": "Este vídeo se editó solo.\n\nYo escribí el guion. El montaje, los subtítulos, los efectos y la música los colocó un sistema que monté una sola vez.\n\nLo que cambia de un vídeo a otro es la idea. Mi cara, mi voz y mi estilo ya están guardados.\n\nComenta SISTEMA y te cuento por dónde empezar.",
+    "hashtags": ["#creaciondecontenido", "#inteligenciaartificial", "#ediciondevideo", "#reels", "#barcelona"]
+  }
+}

@@ -8,6 +8,7 @@ Sistema de ventas de dos niveles para el nicho de IA/marketing, inspirado en el 
 - **`site/low-ticket/`** — landing page del producto de bajo costo ("IA CEO OS", $27).
 - **`site/high-ticket/`** — landing page del programa de mentoría de alto valor (aplicación + llamada de ventas).
 - **`site/assets/style.css`** — hoja de estilos compartida entre ambas landing pages.
+- **[`video-studio/`](video-studio/README.md)** — sistema que convierte un guion en un vídeo vertical con avatar, voz, subtítulos y música (Remotion).
 
 ## Ver las landing pages localmente
 

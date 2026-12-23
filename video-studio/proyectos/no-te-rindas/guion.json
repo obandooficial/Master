@@ -1,0 +1,529 @@
+{
+  "titulo": "Si hoy has pensado en rendirte",
+  "tema": "Mensaje de motivación para quien está a punto de rendirse",
+  "ganchos": [
+    "Si hoy has pensado en rendirte, escúchame.",
+    "No estás cansado por ser débil.",
+    "Nadie ha visto todo lo que has aguantado."
+  ],
+  "tomas": [
+    {
+      "seccion": "gancho",
+      "texto": "Si hoy has pensado en rendirte, escúchame.",
+      "destacar": [
+        "rendirte",
+        "escúchame"
+      ],
+      "escena": {
+        "plano": "frente-1",
+        "inicio": 0,
+        "zoom": [
+          1,
+          1.04
+        ],
+        "foco": [
+          50,
+          45
+        ],
+        "baja": 250
+      },
+      "visual": {
+        "tipo": "letras",
+        "arriba": 150,
+        "alto": 225,
+        "palabras": [
+          {
+            "texto": "¿RENDIRTE?",
+            "cuando": "pensado",
+            "color": "rojo"
+          },
+          {
+            "texto": "ESCÚCHAME",
+            "cuando": "escúchame"
+          }
+        ]
+      },
+      "efectos": [
+        {
+          "tipo": "golpe",
+          "cuando": "rendirte"
+        }
+      ]
+    },
+    {
+      "seccion": "problema",
+      "texto": "No estás cansado por ser débil.",
+      "destacar": [
+        "débil"
+      ],
+      "escena": {
+        "plano": "perfil",
+        "inicio": 3.2,
+        "zoom": [
+          1.04,
+          1
+        ],
+        "foco": [
+          45,
+          25
+        ],
+        "baja": 230
+      },
+      "visual": {
+        "tipo": "letras",
+        "arriba": 165,
+        "alto": 255,
+        "palabras": [
+          {
+            "texto": "DÉBIL",
+            "cuando": "cansado",
+            "tachar": "débil"
+          }
+        ]
+      },
+      "efectos": [
+        {
+          "tipo": "barrido",
+          "cuando": "débil"
+        }
+      ]
+    },
+    {
+      "seccion": "desarrollo",
+      "texto": "Estás cansado porque llevas mucho tiempo siendo fuerte.",
+      "destacar": [
+        "fuerte"
+      ],
+      "escena": {
+        "plano": "general",
+        "inicio": 5.6,
+        "zoom": [
+          1,
+          1.04
+        ],
+        "foco": [
+          48,
+          45
+        ]
+      },
+      "visual": {
+        "tipo": "letras",
+        "adorno": "filas",
+        "arriba": 190,
+        "alto": 470,
+        "palabras": [
+          {
+            "texto": "FUERTE",
+            "cuando": "siendo",
+            "color": "rojo"
+          }
+        ],
+        "despejado": true
+      },
+      "efectos": [
+        {
+          "tipo": "golpe",
+          "cuando": "fuerte"
+        }
+      ]
+    },
+    {
+      "seccion": "desarrollo",
+      "texto": "Nadie ha visto todo lo que has aguantado.",
+      "destacar": [
+        "nadie",
+        "aguantado"
+      ],
+      "escena": {
+        "plano": "tres-cuartos",
+        "inicio": 9.0,
+        "zoom": [
+          1.04,
+          1
+        ],
+        "foco": [
+          55,
+          30
+        ],
+        "baja": 220
+      },
+      "visual": {
+        "tipo": "letras",
+        "arriba": 165,
+        "alto": 320,
+        "palabras": [
+          {
+            "texto": "LAS DUDAS",
+            "cuando": "ha",
+            "color": "contorno"
+          },
+          {
+            "texto": "EL MIEDO",
+            "cuando": "todo",
+            "color": "contorno"
+          },
+          {
+            "texto": "EL DOLOR",
+            "cuando": "has"
+          }
+        ],
+        "despejado": true
+      },
+      "efectos": [
+        {
+          "tipo": "barrido"
+        }
+      ]
+    },
+    {
+      "seccion": "solucion",
+      "texto": "Pero Dios sí.",
+      "destacar": [
+        "Dios"
+      ],
+      "escena": {
+        "plano": "tres-cuartos",
+        "inicio": 9.0,
+        "zoom": [
+          1.03,
+          1.06
+        ],
+        "foco": [
+          55,
+          30
+        ],
+        "baja": 220
+      },
+      "visual": {
+        "tipo": "letras",
+        "adorno": "rayos",
+        "arriba": 165,
+        "alto": 320,
+        "palabras": [
+          {
+            "texto": "DIOS SÍ",
+            "cuando": "Dios"
+          }
+        ],
+        "despejado": true
+      },
+      "efectos": [
+        {
+          "tipo": "subida"
+        }
+      ]
+    },
+    {
+      "seccion": "solucion",
+      "texto": "Así que respira, levántate, y da un paso más.",
+      "destacar": [
+        "respira",
+        "levántate",
+        "paso",
+        "más"
+      ],
+      "escena": {
+        "plano": "abierto",
+        "inicio": 13.0,
+        "zoom": [
+          1,
+          1.05
+        ],
+        "foco": [
+          48,
+          50
+        ]
+      },
+      "visual": {
+        "tipo": "letras",
+        "arriba": 325,
+        "alto": 410,
+        "palabras": [
+          {
+            "texto": "RESPIRA",
+            "cuando": "respira"
+          },
+          {
+            "texto": "LEVÁNTATE",
+            "cuando": "levántate",
+            "color": "rojo"
+          },
+          {
+            "texto": "UN PASO MÁS",
+            "cuando": "paso"
+          }
+        ]
+      },
+      "efectos": [
+        {
+          "tipo": "golpe",
+          "cuando": "levántate"
+        },
+        {
+          "tipo": "golpe",
+          "cuando": "paso"
+        }
+      ]
+    },
+    {
+      "seccion": "solucion",
+      "texto": "Solo uno.",
+      "destacar": [
+        "uno"
+      ],
+      "fondo": "rojo",
+      "visual": {
+        "tipo": "letras",
+        "modo": "apiladas",
+        "arriba": 330,
+        "alto": 880,
+        "palabras": [
+          {
+            "texto": "SOLO",
+            "cuando": "solo"
+          },
+          {
+            "texto": "UNO",
+            "cuando": "uno"
+          }
+        ]
+      },
+      "transicion": "barrido",
+      "efectos": [
+        {
+          "tipo": "barrido"
+        },
+        {
+          "tipo": "golpe",
+          "cuando": "uno"
+        }
+      ]
+    },
+    {
+      "seccion": "cta",
+      "texto": "Hay personas que confían en ti.",
+      "destacar": [
+        "confían",
+        "ti"
+      ],
+      "escena": {
+        "plano": "frente-3",
+        "inicio": 17.8,
+        "zoom": [
+          1.03,
+          1
+        ],
+        "foco": [
+          50,
+          45
+        ],
+        "baja": 250
+      },
+      "visual": {
+        "tipo": "letras",
+        "arriba": 150,
+        "alto": 225,
+        "palabras": [
+          {
+            "texto": "CONFÍAN",
+            "cuando": "confían"
+          },
+          {
+            "texto": "EN TI",
+            "cuando": "en",
+            "color": "rojo"
+          }
+        ]
+      },
+      "efectos": [
+        {
+          "tipo": "golpe",
+          "cuando": "ti"
+        }
+      ]
+    },
+    {
+      "seccion": "cta",
+      "texto": "En estas navidades no te rindas,",
+      "destacar": [
+        "navidades",
+        "rindas"
+      ],
+      "escena": {
+        "plano": "abierto-2",
+        "inicio": 20.2,
+        "zoom": [
+          1,
+          1.04
+        ],
+        "foco": [
+          48,
+          50
+        ]
+      },
+      "visual": {
+        "tipo": "letras",
+        "arriba": 325,
+        "alto": 410,
+        "palabras": [
+          {
+            "texto": "NAVIDAD",
+            "cuando": "navidades"
+          },
+          {
+            "texto": "NO TE RINDAS",
+            "cuando": "no",
+            "color": "rojo"
+          }
+        ]
+      },
+      "efectos": [
+        {
+          "tipo": "golpe",
+          "cuando": "rindas"
+        }
+      ]
+    },
+    {
+      "seccion": "cta",
+      "texto": "y en este 2027, menos.",
+      "destacar": [
+        "2027",
+        "menos"
+      ],
+      "visual": {
+        "tipo": "letras",
+        "adorno": "filas",
+        "arriba": 560,
+        "alto": 620,
+        "palabras": [
+          {
+            "texto": "2027",
+            "cuando": "2027",
+            "color": "rojo"
+          }
+        ]
+      },
+      "transicion": "barrido",
+      "efectos": [
+        {
+          "tipo": "barrido"
+        },
+        {
+          "tipo": "golpe",
+          "cuando": "2027"
+        }
+      ]
+    },
+    {
+      "seccion": "cta",
+      "texto": "Lo que sueñas todavía te está esperando.",
+      "destacar": [
+        "sueñas",
+        "esperando"
+      ],
+      "escena": {
+        "plano": "horizonte",
+        "inicio": 24.8,
+        "zoom": [
+          1,
+          1.08
+        ],
+        "foco": [
+          45,
+          30
+        ],
+        "baja": 230
+      },
+      "visual": {
+        "tipo": "letras",
+        "arriba": 165,
+        "alto": 255,
+        "palabras": [
+          {
+            "texto": "TUS SUEÑOS",
+            "cuando": "sueñas"
+          },
+          {
+            "texto": "TE ESPERAN",
+            "cuando": "te",
+            "color": "rojo"
+          }
+        ]
+      },
+      "efectos": [
+        {
+          "tipo": "subida"
+        }
+      ]
+    },
+    {
+      "seccion": "cta",
+      "texto": "No te rindas.",
+      "destacar": [
+        "rindas"
+      ],
+      "escena": {
+        "plano": "general-4",
+        "inicio": 27.3,
+        "zoom": [
+          1,
+          1.03
+        ],
+        "foco": [
+          48,
+          45
+        ]
+      },
+      "visual": {
+        "tipo": "letras",
+        "adorno": "rayos",
+        "despejado": true,
+        "modo": "apiladas",
+        "arriba": 150,
+        "alto": 520,
+        "palabras": [
+          {
+            "texto": "2027",
+            "cuando": "no",
+            "color": "rojo"
+          },
+          {
+            "texto": "NO TE RINDAS",
+            "cuando": "te"
+          }
+        ]
+      },
+      "efectos": [],
+      "firma": true
+    }
+  ],
+  "portada": {
+    "lineas": [
+      "No te",
+      "rindas"
+    ],
+    "destacar": [
+      "rindas"
+    ],
+    "plano": {
+      "nombre": "general",
+      "segundo": 2.6
+    }
+  },
+  "musica": {
+    "volumen": 0.75,
+    "volumenConVoz": 0.42
+  },
+  "copy": {
+    "texto": "Si hoy has pensado en rendirte, este mensaje es para ti.\n\nNo estás cansado por ser débil. Estás cansado porque llevas mucho tiempo siendo fuerte.\n\nRespira. Levántate. Y da un paso más. Solo uno.\n\nHay personas que confían en ti. En estas navidades no te rindas, y en este 2027, menos. Lo que sueñas todavía te está esperando.\n\nEnvíaselo a esa persona que hoy necesita escucharlo. No te rindas.",
+    "hashtags": [
+      "#motivacion",
+      "#noterindas",
+      "#2027",
+      "#superacion",
+      "#navidad"
+    ]
+  },
+  "cola": 1.7
+}

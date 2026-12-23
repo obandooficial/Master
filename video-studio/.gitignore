@@ -1,0 +1,15 @@
+node_modules/
+.env
+.venv-local/
+.modelos/
+salida/
+# Todo lo generado se puede volver a crear con `npm run video`
+public/audio/
+public/generado/
+# Tu cara y tus grabaciones no se suben: el repositorio puede ser público
+public/avatar/
+proyectos/*/avatar.mp4
+proyectos/*/voz.*
+proyectos/*/musica.*
+proyectos/*/planos/
+__pycache__/
