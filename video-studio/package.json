@@ -9,11 +9,13 @@
     "audio": "tsx scripts/audio-base.ts",
     "coste": "tsx scripts/coste.ts",
     "video": "tsx scripts/video.ts",
+    "trailer": "bash herramientas/trailer.sh",
     "estudio": "remotion studio",
     "tipos": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts"
   },
   "dependencies": {
+    "@fontsource/anton": "^5.3.1",
     "@fontsource/sofia-sans-condensed": "^5.3.1",
     "@fontsource/sofia-sans-extra-condensed": "^5.3.1",
     "@remotion/cli": "^4.0.551",

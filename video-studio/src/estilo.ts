@@ -1,6 +1,7 @@
 import { loadFont } from "@remotion/fonts";
 import titular from "@fontsource/sofia-sans-extra-condensed/files/sofia-sans-extra-condensed-latin-900-normal.woff2";
 import texto from "@fontsource/sofia-sans-condensed/files/sofia-sans-condensed-latin-700-normal.woff2";
+import cine from "@fontsource/anton/files/anton-latin-400-normal.woff2";
 import { Easing, interpolate } from "remotion";
 import marca from "../config/marca.json";
 import type { Toma } from "./modelo.ts";
@@ -12,6 +13,7 @@ export const TEXTO = "Marca Texto";
 export const fuentes = Promise.all([
   loadFont({ family: TITULAR, url: titular, weight: "900" }),
   loadFont({ family: TEXTO, url: texto, weight: "700" }),
+  loadFont({ family: "Anton", url: cine, weight: "400" }),
 ]);
 
 export type Paleta = { fondo: string; tinta: string; acento: string };

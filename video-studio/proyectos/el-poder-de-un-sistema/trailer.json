@@ -1,0 +1,127 @@
+{
+  "titulo": "El poder de un sistema",
+  "duracion": 40,
+  "recorte": [686, 1220, 17, 60],
+  "escenas": [
+    { "id": "agotamiento", "clip": "clip-01.mov", "ini": 0, "fin": 6.5, "velocidad": [[5.07, 1.32]],
+      "color": "eq=saturation=0.66:contrast=1.02:brightness=0.01:gamma=1.16,colorbalance=rs=-0.04:bs=0.06:rm=-0.03:bm=0.03" },
+    { "id": "despertar", "clip": "clip-02.mov", "ini": 6.5, "fin": 11.4, "velocidad": [[5.07, 1]],
+      "color": "eq=saturation=0.88:contrast=1.06:brightness=-0.01,colorbalance=bs=0.04" },
+    { "id": "transformacion", "clip": "clip-03.mov", "ini": 11.4, "fin": 16.4, "velocidad": [[5.07, 1]],
+      "color": "eq=saturation=1:contrast=1.07:brightness=-0.01,colorbalance=bs=0.03" },
+    { "id": "activacion", "clip": "clip-04.mov", "ini": 16.4, "fin": 21.4, "velocidad": [[5.07, 1]],
+      "color": "eq=saturation=1.04:contrast=1.08:brightness=-0.01,colorbalance=rs=0.02:bs=0.02" },
+    { "id": "fracaso", "clip": "clip-05.mov", "ini": 21.4, "fin": 27.8, "velocidad": [[1.4, 1.95], [5.07, 1]],
+      "color": "eq=saturation=0.9:contrast=1.04:brightness=0.005:gamma=1.14,colorbalance=bs=0.05" },
+    { "id": "victoria", "clip": "clip-06.mov", "ini": 27.8, "fin": 33.9, "velocidad": [[5.07, 1.28]],
+      "color": "eq=saturation=1.1:contrast=1.06,colorbalance=rm=0.03:bm=-0.03:rh=0.03:bh=-0.03" }
+  ],
+  "cta": { "ini": 33.9, "imagen": null, "lineas": ["ENVÍA LA PALABRA", "SISTEMA", "Y TE ENVÍO TODO"], "golpe": 37.1 },
+  "voz": [
+    { "de": 0.12, "a": 2.02, "en": 0.45 },
+    { "de": 2.34, "a": 3.8, "en": 2.75 },
+    { "de": 4.24, "a": 6.34, "en": 4.4 },
+    { "de": 6.8, "a": 8.16, "en": 7.2 },
+    { "de": 8.44, "a": 10.24, "en": 9.05 },
+    { "de": 10.68, "a": 12.3, "en": 12.0 },
+    { "de": 12.7, "a": 13.66, "en": 14.3 },
+    { "de": 14.08, "a": 17.98, "en": 16.9 },
+    { "de": 18.44, "a": 19.12, "en": 22.4 },
+    { "de": 19.6, "a": 20.28, "en": 23.6 },
+    { "de": 20.71, "a": 21.38, "en": 24.65 },
+    { "de": 21.76, "a": 22.9, "en": 25.75 },
+    { "de": 23.34, "a": 25.44, "en": 28.3 },
+    { "de": 25.75, "a": 28.15, "en": 30.75 },
+    { "de": 28.57, "a": 29.8, "en": 34.2 },
+    { "de": 30.14, "a": 31.82, "en": 36.04 },
+    { "de": 32.03, "a": 33.7, "en": 37.95 }
+  ],
+  "subtitulos": [
+    { "texto": "OTRA VEZ", "ini": 0.5, "fin": 1.02 },
+    { "texto": "FRENTE A LA *PANTALLA*", "ini": 1.02, "fin": 2.6 },
+    { "texto": "SIN SABER", "ini": 2.8, "fin": 3.35 },
+    { "texto": "QUÉ *PUBLICAR*", "ini": 3.35, "fin": 4.35 },
+    { "texto": "SIN SABER CÓMO", "ini": 4.46, "fin": 5.34 },
+    { "texto": "CONSEGUIR *CLIENTES*", "ini": 5.34, "fin": 6.5 },
+    { "texto": "HASTA QUE", "ini": 7.26, "fin": 7.7 },
+    { "texto": "ENTIENDES *ALGO*", "ini": 7.7, "fin": 8.95 },
+    { "texto": "PORQUE CUANDO TIENES", "ini": 28.46, "fin": 29.26 },
+    { "texto": "EL *SISTEMA CORRECTO*", "ini": 29.26, "fin": 30.7 },
+    { "texto": "TIENES ALGO", "ini": 30.8, "fin": 31.38 }
+  ],
+  "titulares": [
+    { "tipo": "escribir", "ini": 0.15, "fin": 3.9, "borrar": 3.2, "y": 1215, "lineas": [{ "texto": "¿QUÉ PUBLICO *HOY*?", "tam": 118, "ini": 0.15 }] },
+    { "tipo": "impacto", "ini": 9.1, "fin": 11.4, "y": 1420, "lineas": [
+      { "texto": "NO NECESITAS", "tam": 116, "ini": 9.25 }, { "texto": "*SUPERPODERES*", "tam": 176, "ini": 10.12 }] },
+    { "tipo": "impacto", "ini": 12.1, "fin": 14.25, "y": 1440, "lineas": [{ "texto": "UN *NICHO*.", "tam": 190, "ini": 13.1 }] },
+    { "tipo": "impacto", "ini": 14.3, "fin": 16.4, "y": 1440, "lineas": [
+      { "texto": "UNA", "tam": 110, "ini": 14.38 }, { "texto": "*ESTRATEGIA*.", "tam": 180, "ini": 14.56 }] },
+    { "tipo": "impacto", "ini": 17.0, "fin": 19.9, "y": 1450, "lineas": [
+      { "texto": "UN SISTEMA", "tam": 196, "ini": 17.15 }, { "texto": "*INTELIGENCIA ARTIFICIAL*", "tam": 92, "ini": 18.26 }] },
+    { "tipo": "impacto", "ini": 19.68, "fin": 21.4, "y": 1450, "lineas": [
+      { "texto": "PARA ATRAER", "tam": 104, "ini": 19.72 }, { "texto": "*CLIENTES*", "tam": 190, "ini": 20.18 }] },
+    { "tipo": "impacto", "ini": 22.4, "fin": 23.5, "y": 1500, "lineas": [{ "texto": "FALLA.", "tam": 200, "ini": 22.5 }] },
+    { "tipo": "impacto", "ini": 23.5, "fin": 24.55, "y": 1500, "lineas": [{ "texto": "APRENDE.", "tam": 200, "ini": 23.62 }] },
+    { "tipo": "impacto", "ini": 24.55, "fin": 25.65, "y": 1500, "lineas": [{ "texto": "AJUSTA.", "tam": 200, "ini": 24.68 }] },
+    { "tipo": "impacto", "ini": 25.65, "fin": 27.8, "y": 1500, "lineas": [{ "texto": "*REPITE*.", "tam": 220, "ini": 25.9 }] },
+    { "tipo": "impacto", "ini": 31.38, "fin": 33.9, "y": 1440, "lineas": [
+      { "texto": "MEJOR QUE CUALQUIER", "tam": 104, "ini": 31.4 }, { "texto": "*SUPERHÉROE*.", "tam": 184, "ini": 32.5 }] }
+  ],
+  "destellos": [
+    { "en": 0, "tipo": "negro", "dur": 0.35 },
+    { "en": 6.5, "tipo": "negro", "dur": 0.5 },
+    { "en": 11.4, "tipo": "rojo", "dur": 0.75, "x": 90, "y": 24 },
+    { "en": 16.4, "tipo": "rojo", "dur": 0.6, "x": 88, "y": 66 },
+    { "en": 24.46, "tipo": "pulso", "dur": 0.7, "x": 66, "y": 36 },
+    { "en": 27.8, "tipo": "oro", "dur": 0.9, "x": 76, "y": 24 },
+    { "en": 37.1, "tipo": "pulso", "dur": 0.8, "x": 50, "y": 64 }
+  ],
+  "sacudidas": [
+    { "en": 11.4, "fuerza": 16 }, { "en": 14.4, "fuerza": 8 }, { "en": 16.5, "fuerza": 10 }, { "en": 18.3, "fuerza": 12 },
+    { "en": 20.66, "fuerza": 10 }, { "en": 25.42, "fuerza": 18 }, { "en": 27.8, "fuerza": 14 }, { "en": 30.3, "fuerza": 7 },
+    { "en": 32.0, "fuerza": 7 }, { "en": 37.1, "fuerza": 10 }
+  ],
+  "musica": [
+    { "archivo": "Awakening.wav", "de": 0.096, "a": 21.5, "en": 0, "entra": 0.02, "sale": 0.03,
+      "volumen": [[0, -11], [6, -9], [9, -6], [11.3, -4], [11.4, -1], [16.9, -1], [17.0, 0], [21.4, 1]] },
+    { "archivo": "Awakening.wav", "de": 15.3, "a": 20.79, "en": 26.05, "entra": 0.5, "sale": 0.03,
+      "volumen": [[26.05, -3], [27.7, 0], [27.8, 2.5]] },
+    { "archivo": "Awakening.wav", "de": 31.826, "a": 39.6, "en": 31.48, "entra": 0.03, "sale": 0.8,
+      "volumen": [[31.48, 1.5], [33.9, 0], [37.0, 0], [37.05, 2]] }
+  ],
+  "efectos": [
+    { "archivo": "reloj", "en": 0, "db": -26 },
+    { "archivo": "respiracion", "en": 5.55, "db": -20 },
+    { "archivo": "barrido", "en": 6.1, "db": -12 },
+    { "archivo": "activacion", "en": 6.7, "db": -13 },
+    { "archivo": "energia", "en": 9.4, "db": -16 },
+    { "archivo": "subida", "en": 9.45, "db": -11 },
+    { "archivo": "impacto", "en": 11.4, "db": -5 },
+    { "archivo": "servo", "en": 11.5, "db": -18 },
+    { "archivo": "placa", "en": 11.95, "db": -13 },
+    { "archivo": "placa", "en": 12.75, "db": -10 },
+    { "archivo": "placa", "en": 14.03, "db": -7, "tono": 0.88 },
+    { "archivo": "energia", "en": 13.9, "db": -14 },
+    { "archivo": "chispas", "en": 15.75, "db": -9 },
+    { "archivo": "placa", "en": 16.32, "db": -7, "tono": 0.8 },
+    { "archivo": "servo", "en": 16.5, "db": -18 },
+    { "archivo": "chispas", "en": 16.85, "db": -14 },
+    { "archivo": "impacto", "en": 18.3, "db": -10 },
+    { "archivo": "energia", "en": 17.0, "db": -12 },
+    { "archivo": "servo", "en": 19.2, "db": -19 },
+    { "archivo": "impacto", "en": 21.36, "db": -7 },
+    { "archivo": "chispas", "en": 21.0, "db": -11 },
+    { "archivo": "latido", "en": 21.75, "db": -8 },
+    { "archivo": "respiracion", "en": 21.55, "db": -18 },
+    { "archivo": "energia", "en": 23.3, "db": -11 },
+    { "archivo": "impacto", "en": 25.42, "db": -6 },
+    { "archivo": "subida", "en": 26.1, "db": -12 },
+    { "archivo": "barrido", "en": 27.4, "db": -9 },
+    { "archivo": "impacto", "en": 27.8, "db": -5 },
+    { "archivo": "pisada", "en": 30.2, "db": -7 },
+    { "archivo": "pisada", "en": 31.9, "db": -7 },
+    { "archivo": "impacto", "en": 32.5, "db": -12 },
+    { "archivo": "barrido", "en": 33.55, "db": -12 },
+    { "archivo": "impacto", "en": 37.1, "db": -5 }
+  ]
+}

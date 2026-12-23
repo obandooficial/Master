@@ -74,3 +74,15 @@ Las claves van en `.env` (copia `.env.example`), que nunca se sube. Tu foto, tus
 La música y los efectos se sintetizan en `scripts/audio-base.ts`, así que no tienen derechos de terceros. Remotion es gratis para particulares y empresas de hasta 3 personas ([licencia](https://www.remotion.dev/docs/license/faq)).
 
 Si Remotion no puede descargar su navegador, indica uno ya instalado en `REMOTION_CHROME`.
+
+## Tráiler con tus propios clips
+
+Para montar un anuncio de estilo cine a partir de clips ya grabados o generados, sin avatar hablando:
+
+1. Guarda los clips en `proyectos/<nombre>/material/` y la voz, la música y los efectos (MP3 o WAV, con la extensión en el nombre si es WAV) en `proyectos/<nombre>/audio/`. No se suben al repositorio.
+2. Escribe `proyectos/<nombre>/trailer.json`. Usa `proyectos/el-poder-de-un-sistema/trailer.json` como modelo: escenas y su ritmo, frases de la voz, textos, música y efectos, todo en segundos.
+3. `npm run trailer -- <nombre>`. El vídeo queda en `salida/<nombre>.mp4`. Con `--sin-planos` se reutilizan los planos ya preparados cuando solo cambian textos o sonido.
+
+Para poner una imagen final con el texto integrado, guárdala en `material/` y escribe su nombre en `cta.imagen`.
+
+Necesita Python 3 con `numpy` y FFmpeg.
