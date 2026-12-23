@@ -13,3 +13,6 @@ proyectos/*/voz.*
 proyectos/*/musica.*
 proyectos/*/planos/
 __pycache__/
+# Tráileres: clips, voz, música y efectos originales
+proyectos/*/material/
+proyectos/*/audio/
