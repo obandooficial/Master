@@ -1,0 +1,111 @@
+import { z } from "zod";
+
+export const FPS = 30;
+export const ANCHO = 1080;
+export const ALTO = 1920;
+
+/** Texto que entra en pantalla cuando se oye la palabra `cuando` (o repartido, si falta). */
+const elemento = z.object({
+  titulo: z.string(),
+  cuando: z.string().optional(),
+  icono: z.enum(["avatar", "onda", "color"]).optional(),
+});
+export type Elemento = z.infer<typeof elemento>;
+
+export const visualSchema = z.discriminatedUnion("tipo", [
+  z.object({ tipo: z.literal("ninguno") }),
+  z.object({ tipo: z.literal("titular"), lineas: z.array(z.string()).min(1).max(4) }),
+  z.object({ tipo: z.literal("lista"), elementos: z.array(elemento).min(1).max(5) }),
+  z.object({
+    tipo: z.literal("cifra"),
+    desde: z.number(),
+    hasta: z.number(),
+    formato: z.enum(["numero", "hora"]).default("numero"),
+    prefijo: z.string().default(""),
+    sufijo: z.string().default(""),
+    etiqueta: z.string().default(""),
+  }),
+  z.object({ tipo: z.literal("documento"), titulo: z.string(), lineas: z.array(z.string()).min(1).max(7) }),
+  z.object({ tipo: z.literal("onda") }),
+  z.object({ tipo: z.literal("capas"), elementos: z.array(elemento).min(2).max(5) }),
+  z.object({ tipo: z.literal("cambio"), antes: z.string(), despues: z.string() }),
+  z.object({ tipo: z.literal("tarjetas"), elementos: z.array(elemento).min(2).max(3) }),
+  z.object({ tipo: z.literal("comentario"), palabra: z.string() }),
+  z.object({
+    tipo: z.literal("broll"),
+    /** Ruta dentro de public/, por ejemplo "broll/estudio.mp4". Acepta vídeo o imagen. */
+    src: z.string(),
+    pie: z.string().optional(),
+  }),
+]);
+export type Visual = z.infer<typeof visualSchema>;
+
+export const efectos = ["golpe", "barrido", "clic", "subida", "pop"] as const;
+export const secciones = ["gancho", "problema", "desarrollo", "solucion", "cta"] as const;
+
+export const tomaSchema = z.object({
+  seccion: z.enum(secciones),
+  /** Lo que se dice. Es lo único imprescindible junto con la sección. */
+  texto: z.string().min(1),
+  /** Palabras del texto que van en rojo. */
+  destacar: z.array(z.string()).default([]),
+  fondo: z.enum(["crema", "negro", "rojo"]).default("negro"),
+  avatar: z.enum(["completo", "cerca", "medio", "oculto"]).default("oculto"),
+  visual: visualSchema.default({ tipo: "ninguno" }),
+  transicion: z.enum(["corte", "barrido", "empuje"]).default("corte"),
+  efectos: z.array(z.object({ tipo: z.enum(efectos), cuando: z.string().optional() })).default([]),
+  /** Prompt para generar B-roll de esta toma con una herramienta externa. No se usa al renderizar. */
+  promptVisual: z.string().optional(),
+});
+export type Toma = z.infer<typeof tomaSchema>;
+
+export const guionSchema = z.object({
+  titulo: z.string(),
+  tema: z.string(),
+  ganchos: z.array(z.string()).length(3),
+  tomas: z.array(tomaSchema).min(1),
+  portada: z.object({
+    lineas: z.array(z.string()).min(1).max(4),
+    destacar: z.array(z.string()).default([]),
+  }),
+  copy: z.object({ texto: z.string(), hashtags: z.array(z.string()) }),
+});
+export type Guion = z.infer<typeof guionSchema>;
+
+/** Palabra hablada, con tiempos en segundos. */
+export type Palabra = { texto: string; ini: number; fin: number; toma: number; clave: boolean };
+
+export type ClipAvatar = { src: string; ini: number; fin: number };
+
+/** Todo lo que Remotion necesita para montar el vídeo. Lo escribe `npm run video`. */
+export type Montaje = {
+  slug: string;
+  duracion: number;
+  narracion: string;
+  tomas: (Toma & { ini: number; fin: number })[];
+  palabras: Palabra[];
+  /** Volumen de la voz por fotograma, de 0 a 1. */
+  envolvente: number[];
+  clips: ClipAvatar[];
+  hayFoto: boolean;
+  portada: Guion["portada"];
+  musica: { archivo: string; volumen: number; volumenConVoz: number };
+  volumenEfectos: number;
+};
+
+export const normalizar = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]/g, "");
+
+export const separarPalabras = (s: string) => s.split(/\s+/).filter((p) => normalizar(p) !== "");
+
+/** Segundo en que se oye `cuando` dentro de la toma, o undefined si no aparece. */
+export const momentoDe = (palabras: Palabra[], toma: number, cuando?: string) =>
+  cuando === undefined
+    ? undefined
+    : palabras.find((p) => p.toma === toma && normalizar(p.texto) === normalizar(cuando))?.ini;
+
+export type PropsVideo = { slug: string; montaje?: Montaje };

@@ -1,0 +1,19 @@
+{
+  "voz": {
+    "proveedor": "local",
+    "velocidadLocal": 1.0,
+    "elevenlabs": {
+      "modelo": "eleven_multilingual_v2",
+      "ajustes": { "stability": 0.45, "similarity_boost": 0.85, "style": 0.25, "use_speaker_boost": true, "speed": 1.0 }
+    }
+  },
+  "avatar": {
+    "proveedor": "foto",
+    "indicaciones": "Habla a cámara con mirada directa. Parpadeo natural, respiración sutil, gestos moderados con cabeza y hombros. Cámara fija. El fondo verde liso no cambia.",
+    "heygen": { "resolution": "1080p", "expressiveness": "medium" },
+    "fal": { "modelo": "fal-ai/kling-video/ai-avatar/v2/standard" }
+  },
+  "musica": { "archivo": "audio/musica.wav", "volumen": 0.34, "volumenConVoz": 0.12 },
+  "volumenEfectos": 0.5,
+  "sonoridadLUFS": -14
+}
