@@ -29,7 +29,7 @@ export const Subtitulos: React.FC = () => {
   const grupo = grupos[Math.max(0, i)];
   if (!grupo) return null;
 
-  const sobreRopa = toma.avatar !== "oculto";
+  const sobreRopa = toma.avatar !== "oculto" || toma.escena !== undefined;
   const ancho = toma.avatar === "medio" ? 590 : 900;
   const { fontSize } = fitText({
     text: grupo.map((p) => limpiar(p.texto)).join(" "),
@@ -48,7 +48,7 @@ export const Subtitulos: React.FC = () => {
         position: "absolute",
         left: 0,
         right: 0,
-        top: { oculto: 1360, medio: 1480, completo: 1555, cerca: 1555 }[toma.avatar],
+        top: toma.escena ? 1400 : { oculto: 1360, medio: 1480, completo: 1555, cerca: 1555 }[toma.avatar],
         transform: "translateY(-50%)",
         display: "flex",
         justifyContent: "center",
@@ -56,6 +56,7 @@ export const Subtitulos: React.FC = () => {
         fontSize: cuerpo,
         whiteSpace: "nowrap",
         color: sobreRopa ? marca.crema : paleta.tinta,
+        textShadow: toma.escena ? "0 4px 28px rgba(0,0,0,0.75)" : undefined,
       }}
     >
       {grupo.map((p, k) => {

@@ -21,6 +21,18 @@ Lee antes `README.md` (uso) y `src/modelo.ts` (campos del guion). César habla e
 - `destacar` y `cuando` son palabras sueltas del texto de esa toma. Una o dos destacadas por toma.
 - `medio` deja sitio solo a `documento` y `comentario`. Los demás visuales van con el avatar `oculto`.
 
+## Escenas con el conector de ElevenLabs
+
+Así se hizo `no-te-rindas`. Todo ocurre en un mismo flow y se paga con los créditos de César, siempre con el coste dicho antes.
+
+1. Narración completa con su voz clonada (`creative_generate_speech`, una toma). El resultado trae los tiempos por palabra.
+2. Elige los cortes en los silencios. En el sandbox del conector (`creative_execute_sandbox`), recorta la foto en 1080x1920 para cada plano y corta el audio con `atrim`. Añade 1,3 s de silencio al último trozo.
+3. Un nodo `avatar` con `heygen-avatar4` (9:16, 1080p) por plano, conectado a su imagen y a su audio. Cobra unos 303 créditos por segundo, redondeando hacia arriba. La estimación previa del conector no mira la duración y sale mucho más alta.
+4. Guarda la narración en `voz.mp3`, los clips en `planos/` y pon en `inicio` el segundo exacto de cada corte.
+5. Renderiza con `voz.proveedor` en `grabacion` y no subas ese cambio de `config/estudio.json`.
+
+En `letras`, deja `arriba` en 130 o más si la palabra lleva acento, y usa palabras cuyo centro pueda quedar tapado por la cabeza: el subtítulo ya las repite.
+
 ## Límites
 
 - La cara de César no se retoca ni se regenera. Se parte siempre de su foto.

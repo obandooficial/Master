@@ -47,11 +47,19 @@ La foto ideal es de frente, mirando a cámara, con fondo liso y al menos 1080 px
 
 El avatar se pide sobre fondo verde y se recorta en local. Solo se generan los segundos en que aparece, y nada se paga dos veces si no cambian la voz, la foto ni los ajustes.
 
+## Escenas en un lugar real, con letras detrás
+
+En vez de `avatar`, una toma puede llevar `escena`: un clip ya animado y con su propio fondo, guardado en `proyectos/<nombre>/planos/<plano>.mp4`. El sistema separa a la persona en tu equipo, sin coste, y coloca letras gigantes entre ella y el fondo (visual `letras`). `proyectos/no-te-rindas` es el ejemplo.
+
+- `inicio` es el segundo de la narración en que empieza el clip. De él depende que los labios cuadren.
+- `zoom`, `foco` y `golpes` mueven la cámara. Varios planos de la misma sesión dan el efecto de varias cámaras.
+- Una `musica.wav` (o mp3, m4a) en la carpeta del proyecto sustituye a la música sintetizada; su volumen va en `musica` dentro del guion.
+
 ## Control del gasto
 
 Ningún servicio de pago se usa sin `--autorizar-gasto <dólares>`. Si el coste estimado supera ese límite, el proceso se detiene antes de gastar. Los precios están en `config/precios.json`, con su fuente y la fecha de consulta: revísalos de vez en cuando.
 
-Las claves van en `.env` (copia `.env.example`), que nunca se sube. Tu foto, tus grabaciones y los vídeos tampoco se suben.
+Las claves van en `.env` (copia `.env.example`), que nunca se sube. Tu foto, tus grabaciones, los planos y los vídeos tampoco se suben.
 
 ## Dónde está cada cosa
 
@@ -59,8 +67,8 @@ Las claves van en `.env` (copia `.env.example`), que nunca se sube. Tu foto, tus
 |---|---|
 | `config/` | Colores, proveedores, volúmenes y precios |
 | `proyectos/` | Un guion por vídeo |
-| `src/componentes/` | Avatar, subtítulos, música, efectos y transiciones |
-| `src/visuales/` | Recursos animados: titular, lista, cifra, documento, onda, capas 3D, cambio, tarjetas, comentario (llamada a la acción) y B-roll |
+| `src/componentes/` | Avatar, escenas, subtítulos, firma, música, efectos y transiciones |
+| `src/visuales/` | Recursos animados: titular, lista, cifra, documento, onda, capas 3D, cambio, tarjetas, comentario (llamada a la acción), letras detrás de la persona y B-roll |
 | `scripts/` | Voz, sincronía, avatar, coste y render |
 
 La música y los efectos se sintetizan en `scripts/audio-base.ts`, así que no tienen derechos de terceros. Remotion es gratis para particulares y empresas de hasta 3 personas ([licencia](https://www.remotion.dev/docs/license/faq)).

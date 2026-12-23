@@ -1,6 +1,8 @@
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { Avatar } from "./componentes/Avatar.tsx";
 import { Efectos } from "./componentes/Efectos.tsx";
+import { Escena } from "./componentes/Escena.tsx";
+import { Firma } from "./componentes/Firma.tsx";
 import { Musica } from "./componentes/Musica.tsx";
 import { Subtitulos } from "./componentes/Subtitulos.tsx";
 import { Transicion } from "./componentes/Transicion.tsx";
@@ -23,9 +25,16 @@ export const Video: React.FC<PropsVideo> = ({ montaje }) => {
             <ContextoToma.Provider value={{ montaje, indice, paleta }}>
               <Transicion tipo={toma.transicion}>
                 <AbsoluteFill style={{ background: paleta.fondo }}>
-                  <RecursoVisual visual={toma.visual} />
+                  {toma.escena ? (
+                    <Escena escena={toma.escena}>
+                      <RecursoVisual visual={toma.visual} />
+                    </Escena>
+                  ) : (
+                    <RecursoVisual visual={toma.visual} />
+                  )}
                   <Avatar />
                   <Subtitulos />
+                  {toma.firma ? <Firma /> : null}
                 </AbsoluteFill>
               </Transicion>
             </ContextoToma.Provider>

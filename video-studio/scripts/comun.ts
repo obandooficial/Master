@@ -80,6 +80,8 @@ export const leerGuion = (slug: string | undefined): Guion => {
       ...t.destacar,
       ...t.efectos.flatMap((e) => e.cuando ?? []),
       ...("elementos" in v ? v.elementos.flatMap((e) => e.cuando ?? []) : []),
+      ...(v.tipo === "letras" ? v.palabras.flatMap((p) => [p.cuando ?? [], p.tachar ?? []].flat()) : []),
+      ...(t.escena?.golpes ?? []),
     ];
     return citadas.filter((c) => !dichas.has(normalizar(c))).map((c) => `  toma ${i + 1}: "${c}" no se dice en el texto`);
   });

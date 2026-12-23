@@ -24,4 +24,9 @@ if [ ! -f .modelos/u2net_human_seg.onnx ]; then
     -o .modelos/u2net_human_seg.onnx.parcial
   mv .modelos/u2net_human_seg.onnx.parcial .modelos/u2net_human_seg.onnx
 fi
+if [ ! -f .modelos/rvm_mobilenetv3_fp32.onnx ]; then
+  curl -fL --progress-bar https://github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/rvm_mobilenetv3_fp32.onnx \
+    -o .modelos/rvm_mobilenetv3_fp32.onnx.parcial
+  mv .modelos/rvm_mobilenetv3_fp32.onnx.parcial .modelos/rvm_mobilenetv3_fp32.onnx
+fi
 echo "Listo."

@@ -1,5 +1,6 @@
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
+import { basename } from "node:path";
 import { parseArgs } from "node:util";
 import { ALTO, ANCHO, FPS, type Montaje } from "../src/modelo.ts";
 import { generarAudioBase } from "./audio-base.ts";
@@ -7,6 +8,7 @@ import { FOTO, generarAvatar, segundosPendientes } from "./avatar.ts";
 import { correr, duracionDe, ejecutar, ErrorDeUso, estudio, leerGuion } from "./comun.ts";
 import { costeAvatar, costeVoz, segundosEstimados } from "./coste.ts";
 import { alinear, cortarTomas, tramosDeAvatar } from "./sincronia.ts";
+import { prepararPlanos } from "./planos.ts";
 import { envolvente, generarVoz } from "./voz.ts";
 
 const COLA = 0.9; // Segundos que respira el vídeo tras la última palabra.
@@ -76,7 +78,7 @@ await ejecutar(async () => {
   const palabras = alinear(guion, oidas, durVoz);
   const duracion = Math.ceil((palabras.at(-1)!.fin + COLA) * FPS) / FPS;
   const tomas = cortarTomas(guion, palabras, duracion);
-  if (duracion < 30 || duracion > 50) console.warn(`  Aviso: dura ${duracion.toFixed(0)} s; el objetivo son 35-45 s.`);
+  if (duracion < 30 || duracion > 50) console.warn(`  Aviso: dura ${duracion.toFixed(0)} s; lo habitual son 35-45 s.`);
 
   console.log("2/4 Avatar");
   const tramos = tramosDeAvatar(tomas);
@@ -84,13 +86,20 @@ await ejecutar(async () => {
   const clips = await generarAvatar(slug, wav, tramos);
   if (clips.length === 0) console.log("  Se usa tu foto fija: sin movimiento de labios.");
 
+  const planos = prepararPlanos(slug, guion);
+
+  const propia = ["wav", "mp3", "m4a"].map((e) => `proyectos/${slug}/musica.${e}`).find((r) => existsSync(r));
+  if (propia) copyFileSync(propia, `public/generado/${slug}/${basename(propia)}`);
+  const musica = propia ? { ...cfg.musica, ...guion.musica, archivo: `generado/${slug}/${basename(propia)}` } : cfg.musica;
+
   const montaje: Montaje = {
     slug, duracion, tomas, palabras, clips,
     narracion: wav.replace("public/", ""),
     envolvente: envolvente(wav, FPS),
     hayFoto: existsSync(FOTO),
     portada: guion.portada,
-    musica: cfg.musica,
+    musica,
+    planos,
     volumenEfectos: cfg.volumenEfectos,
   };
   writeFileSync(`public/generado/${slug}/montaje.json`, JSON.stringify(montaje));

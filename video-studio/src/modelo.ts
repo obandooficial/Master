@@ -32,6 +32,28 @@ export const visualSchema = z.discriminatedUnion("tipo", [
   z.object({ tipo: z.literal("tarjetas"), elementos: z.array(elemento).min(2).max(3) }),
   z.object({ tipo: z.literal("comentario"), palabra: z.string() }),
   z.object({
+    tipo: z.literal("letras"),
+    /** Palabras enormes detrás de la persona. No hace falta que se digan; `cuando` sí. */
+    palabras: z
+      .array(
+        z.object({
+          texto: z.string(),
+          cuando: z.string().optional(),
+          color: z.enum(["crema", "rojo", "contorno"]).default("crema"),
+          /** Palabra en la que una barra roja la tacha. */
+          tachar: z.string().optional(),
+        }),
+      )
+      .min(1)
+      .max(5),
+    /** `una`: cada palabra releva a la anterior. `apiladas`: se van sumando de arriba abajo. */
+    modo: z.enum(["una", "apiladas"]).default("una"),
+    adorno: z.enum(["ninguno", "filas", "rayos"]).default("ninguno"),
+    /** Banda del lienzo que ocupan, en píxeles. */
+    arriba: z.number().default(90),
+    alto: z.number().default(430),
+  }),
+  z.object({
     tipo: z.literal("broll"),
     /** Ruta dentro de public/, por ejemplo "broll/estudio.mp4". Acepta vídeo o imagen. */
     src: z.string(),
@@ -39,6 +61,19 @@ export const visualSchema = z.discriminatedUnion("tipo", [
   }),
 ]);
 export type Visual = z.infer<typeof visualSchema>;
+
+/** Plano ya animado y con su propio fondo: `proyectos/<nombre>/planos/<plano>.mp4`. */
+const escenaSchema = z.object({
+  plano: z.string(),
+  /** Segundo de la narración en que empieza el clip. */
+  inicio: z.number().min(0),
+  zoom: z.tuple([z.number().min(1), z.number().min(1)]).default([1, 1.05]),
+  /** Punto del encuadre, en porcentaje, hacia el que se acerca la cámara. */
+  foco: z.tuple([z.number(), z.number()]).default([50, 35]),
+  /** Palabras en las que la cámara da un salto hacia delante. */
+  golpes: z.array(z.string()).default([]),
+});
+export type Escena = z.infer<typeof escenaSchema>;
 
 export const efectos = ["golpe", "barrido", "clic", "subida", "pop"] as const;
 export const secciones = ["gancho", "problema", "desarrollo", "solucion", "cta"] as const;
@@ -51,7 +86,11 @@ export const tomaSchema = z.object({
   destacar: z.array(z.string()).default([]),
   fondo: z.enum(["crema", "negro", "rojo"]).default("negro"),
   avatar: z.enum(["completo", "cerca", "medio", "oculto"]).default("oculto"),
+  /** Alternativa a `avatar`: la persona en un lugar real, con las letras detrás de ella. */
+  escena: escenaSchema.optional(),
   visual: visualSchema.default({ tipo: "ninguno" }),
+  /** Muestra el usuario de `config/marca.json` bajo los subtítulos. */
+  firma: z.boolean().default(false),
   transicion: z.enum(["corte", "barrido", "empuje"]).default("corte"),
   efectos: z.array(z.object({ tipo: z.enum(efectos), cuando: z.string().optional() })).default([]),
   /** Prompt para generar B-roll de esta toma con una herramienta externa. No se usa al renderizar. */
@@ -67,7 +106,11 @@ export const guionSchema = z.object({
   portada: z.object({
     lineas: z.array(z.string()).min(1).max(4),
     destacar: z.array(z.string()).default([]),
+    /** Fotograma de un plano para usarlo de fondo en lugar de la foto recortada. */
+    plano: z.object({ nombre: z.string(), segundo: z.number() }).optional(),
   }),
+  /** Volumen de `proyectos/<nombre>/musica.*`, si el proyecto trae su propia música. */
+  musica: z.object({ volumen: z.number(), volumenConVoz: z.number() }).optional(),
   copy: z.object({ texto: z.string(), hashtags: z.array(z.string()) }),
 });
 export type Guion = z.infer<typeof guionSchema>;
@@ -88,6 +131,8 @@ export type Montaje = {
   envolvente: number[];
   clips: ClipAvatar[];
   hayFoto: boolean;
+  /** Cada plano de escena y su silueta con transparencia. */
+  planos: Record<string, { fondo: string; persona: string }>;
   portada: Guion["portada"];
   musica: { archivo: string; volumen: number; volumenConVoz: number };
   volumenEfectos: number;

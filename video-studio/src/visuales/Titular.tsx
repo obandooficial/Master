@@ -9,11 +9,13 @@ export const BloqueTitular: React.FC<{
   destacar: string[];
   paleta: Paleta;
   avance?: (palabra: number) => number;
-}> = ({ lineas, destacar, paleta, avance = () => 1 }) => {
+  /** Cuerpo máximo de letra y alto disponible, en píxeles. */
+  maximo?: { cuerpo: number; alto: number };
+}> = ({ lineas, destacar, paleta, avance = () => 1, maximo = { cuerpo: 215, alto: 570 } }) => {
   const claves = new Set(destacar.map(normalizar));
   const cuerpo = Math.min(
-    215,
-    570 / (lineas.length * 0.86),
+    maximo.cuerpo,
+    maximo.alto / (lineas.length * 0.86),
     ...lineas.map(
       (l) =>
         fitText({ text: l, withinWidth: 920, fontFamily: TITULAR, fontWeight: 900, letterSpacing: "-0.01em", textTransform: "uppercase" })
