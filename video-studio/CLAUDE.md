@@ -29,3 +29,9 @@ Lee antes `README.md` (uso) y `src/modelo.ts` (campos del guion). César habla e
 ## Comprobar cambios en el código
 
 `npm run tipos` y `npm test`.
+
+## En una sesión de Claude en la nube
+
+- La red sale por un proxy: ejecuta `NODE_USE_ENV_PROXY=1 npm run video -- <nombre>`, o las APIs fallan con ENOTFOUND.
+- Con las claves guardadas como secretos de red, pon en `.env` un valor ficticio (`HEYGEN_API_KEY=lo-pone-el-proxy`): el proxy añade la clave real.
+- `REMOTION_CHROME` debe apuntar al `chrome-headless-shell` de `/opt/pw-browsers`.
