@@ -459,54 +459,16 @@
     },
     {
       "seccion": "cta",
-      "texto": "Así que, adelante.",
+      "texto": "No te rindas.",
       "destacar": [
-        "adelante"
+        "rindas"
       ],
       "escena": {
-        "plano": "general-3",
+        "plano": "general-4",
         "inicio": 27.3,
         "zoom": [
           1,
-          1.02
-        ],
-        "foco": [
-          48,
-          45
-        ]
-      },
-      "visual": {
-        "tipo": "letras",
-        "adorno": "filas",
-        "despejado": true,
-        "arriba": 190,
-        "alto": 470,
-        "palabras": [
-          {
-            "texto": "ADELANTE",
-            "cuando": "adelante"
-          }
-        ]
-      },
-      "efectos": [
-        {
-          "tipo": "golpe",
-          "cuando": "adelante"
-        }
-      ]
-    },
-    {
-      "seccion": "cta",
-      "texto": "¡Tú puedes!",
-      "destacar": [
-        "puedes"
-      ],
-      "escena": {
-        "plano": "general-3",
-        "inicio": 27.3,
-        "zoom": [
-          1.03,
-          1
+          1.03
         ],
         "foco": [
           48,
@@ -523,25 +485,16 @@
         "palabras": [
           {
             "texto": "2027",
-            "cuando": "tú",
+            "cuando": "no",
             "color": "rojo"
           },
           {
             "texto": "NO TE RINDAS",
-            "cuando": "puedes"
+            "cuando": "te"
           }
         ]
       },
-      "efectos": [
-        {
-          "tipo": "golpe",
-          "cuando": "tú"
-        },
-        {
-          "tipo": "golpe",
-          "cuando": "puedes"
-        }
-      ],
+      "efectos": [],
       "firma": true
     }
   ],
@@ -563,7 +516,7 @@
     "volumenConVoz": 0.42
   },
   "copy": {
-    "texto": "Si hoy has pensado en rendirte, este mensaje es para ti.\n\nNo estás cansado por ser débil. Estás cansado porque llevas mucho tiempo siendo fuerte.\n\nRespira. Levántate. Y da un paso más. Solo uno.\n\nHay personas que confían en ti. En estas navidades no te rindas, y en este 2027, menos. Lo que sueñas todavía te está esperando.\n\nEnvíaselo a esa persona que hoy necesita escucharlo. ¡Tú puedes!",
+    "texto": "Si hoy has pensado en rendirte, este mensaje es para ti.\n\nNo estás cansado por ser débil. Estás cansado porque llevas mucho tiempo siendo fuerte.\n\nRespira. Levántate. Y da un paso más. Solo uno.\n\nHay personas que confían en ti. En estas navidades no te rindas, y en este 2027, menos. Lo que sueñas todavía te está esperando.\n\nEnvíaselo a esa persona que hoy necesita escucharlo. No te rindas.",
     "hashtags": [
       "#motivacion",
       "#noterindas",
